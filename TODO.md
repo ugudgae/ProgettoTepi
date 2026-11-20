@@ -1,0 +1,25 @@
+# ToDo — Parcheggio concorrente
+
+## Spiegazioni teoriche complete
+- [x] Spiegare in modo discorsivo e completo thread, risorse condivise, race condition, sezione critica, semafori contatori, mutex, deadlock, fairness, prestazioni e invarianti, con diagrammi e immagini pertinenti; distinguere attesa media, occupazione media nel tempo e picco.
+
+## Codice C leggibile e interattivo
+- [x] Mostrare il codice C effettivo in schede separate per Win32 e pthread, con numeri di riga, evidenziazione sintassi, indentazione corretta, pulsante copia e spiegazioni dei blocchi.
+- [x] Commentare ed esemplificare le primitive più complesse: `CreateSemaphore`, `WaitForSingleObject`, `EnterCriticalSection`, `CreateThread`, `ReleaseSemaphore`, `difftime` e calcolo del tasso di occupazione.
+
+## Simulatore nel sito
+- [x] Fornire un simulatore interattivo ispirato alla logica del programma C, con avvio, pausa, azzeramento, velocità regolabile e numero di veicoli.
+- [x] Aggiornare in tempo reale posti standard, VIP e disabili e mostrare la coda.
+- [x] Mostrare un log in stile terminale, statistiche finali (attesa media e tasso di occupazione) e il confronto con/senza sincronizzazione per visualizzare l'overbooking; chiarire che il simulatore browser è JavaScript e non un compilatore C.
+
+## Navigazione, accessibilità e verifica
+- [x] Sostituire il marchio generico con un logo SVG originale, riconoscibile a scala piccola, coerente con il tema dei flussi concorrenti e aggiornato anche nei metadati del progetto.
+- [x] Includere indice laterale, indicatore di avanzamento della lettura, layout responsive e accessibile anche su smartphone.
+- [x] Rimuovere la sezione dedicata a cosa andava sistemato nel sorgente allegato.
+- [x] Ridisegnare i controlli del laboratorio in gruppi distinti, con unità, valore corrente e spiegazione esplicita della velocità.
+- [x] Includere verifica con casi di prova, risultati attesi, invarianti e una sintesi dei test; le prove documentano compilazione GCC rigorosa e quattro esecuzioni POSIX senza errori, oltre allo stress test browser con 40 veicoli.
+
+## Recupero e consegna WebDev
+- [x] Ricreare il sito web a partire dall’archivio fornito, preservando contenuti, struttura, asset visivi e interazioni presenti nei sorgenti.
+- [x] Verificare che la Preview interattiva si carichi e che le interazioni principali rispondano correttamente.
+- [x] Salvare il progetto come checkpoint WebDev e lasciarlo non pubblicato.
