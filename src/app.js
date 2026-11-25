@@ -263,7 +263,7 @@ document.querySelectorAll('[data-race-mode]').forEach((button) => button.addEven
 
 if (document.getElementById('sim-start')) {
   // Simulatore deterministico: stessa regola C, resa visuale con uno scheduler JS.
-  const capacities = { standard: 25, vip: 10, disabled: 5, pink: 5, electric: 5 };
+  const capacities = { standard: 32, vip: 3, disabled: 5, pink: 5, electric: 5 };
   const totalCapacity = Object.values(capacities).reduce((sum, capacity) => sum + capacity, 0);
   const categoryNames = { standard: 'standard', vip: 'VIP', disabled: 'accessibile', pink: 'rosa (gravidanza)', electric: 'ricarica elettrica' };
   const vehicleLabels = { standard: 'auto standard', moto: 'moto (stallo standard)', disabled: 'richiesta stallo accessibile', vip: 'richiesta stallo VIP', pink: 'richiesta stallo rosa (gravidanza)', electric: 'auto elettrica (ricarica)' };
