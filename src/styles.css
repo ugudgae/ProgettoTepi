@@ -78,3 +78,8 @@ details code{overflow-wrap:anywhere}
 .civic-disclosure{margin-top:28px}
 @media (max-width:900px){.civic-principles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:650px){.civic-principles,.civic-questions{grid-template-columns:1fr}.civic-exercise h3{font-size:23px}}
+
+.category-mark.pink{background:#c27891}.category-mark.electric{background:#4f9b87}
+.live-category[data-category=pink] .slot.filled{background:#c27891}.live-category[data-category=electric] .slot.filled{background:#4f9b87}
+
+.race-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.race-pause{background:#e1ece4;color:#315b3e;border-color:#c6d8ca;padding:10px 13px}.race-pause:hover:not(:disabled){background:#d3e6d8}.race-pause:disabled{cursor:not-allowed}.sim-race-hint{margin:-5px 0 15px;color:#59635f;font-size:10px;line-height:1.6}

@@ -263,9 +263,11 @@ document.querySelectorAll('[data-race-mode]').forEach((button) => button.addEven
 
 if (document.getElementById('sim-start')) {
   // Simulatore deterministico: stessa regola C, resa visuale con uno scheduler JS.
-  const capacities = { standard: 35, vip: 10, disabled: 5 };
-  const categoryNames = { standard: 'standard', vip: 'VIP', disabled: 'disabili' };
-  const typeCycle = ['standard', 'moto', 'disabled', 'vip'];
+  const capacities = { standard: 25, vip: 10, disabled: 5, pink: 5, electric: 5 };
+  const totalCapacity = Object.values(capacities).reduce((sum, capacity) => sum + capacity, 0);
+  const categoryNames = { standard: 'standard', vip: 'VIP', disabled: 'accessibile', pink: 'rosa (gravidanza)', electric: 'ricarica elettrica' };
+  const vehicleLabels = { standard: 'auto standard', moto: 'moto (stallo standard)', disabled: 'richiesta stallo accessibile', vip: 'richiesta stallo VIP', pink: 'richiesta stallo rosa (gravidanza)', electric: 'auto elettrica (ricarica)' };
+  const typeCycle = ['standard', 'moto', 'disabled', 'vip', 'pink', 'electric'];
   let sim = null;
   let simTimer = null;
   let speed = 1.5;
@@ -275,7 +277,7 @@ if (document.getElementById('sim-start')) {
       phase: 'ready', target: Number(document.getElementById('vehicle-count').value),
       now: 0, lastMetricAt: 0, areaOccupancy: 0, tick: 0, flowDue: [250, 480], spawned: 0, nextId: 1,
       free: { ...capacities },
-      slots: { standard: Array(35).fill(null), vip: Array(10).fill(null), disabled: Array(5).fill(null) },
+      slots: Object.fromEntries(Object.entries(capacities).map(([category, capacity]) => [category, Array(capacity).fill(null)])),
       active: [], queue: [], log: [], acquired: 0, released: 0, completed: 0,
       waitTotal: 0, waitCount: 0, peak: 0, maxQueue: 0,
     };
@@ -320,7 +322,7 @@ if (document.getElementById('sim-start')) {
     sim.waitTotal += vehicle.wait;
     sim.waitCount++;
     const occupied = Object.values(sim.free).reduce((sum, free) => sum + free, 0);
-    const currentOccupied = 50 - occupied;
+    const currentOccupied = totalCapacity - occupied;
     sim.peak = Math.max(sim.peak, currentOccupied);
     writeLog(`[PARCHEGGIO] Auto-${vehicle.id} entra nello stallo ${slot + 1} (${categoryNames[category]}). Liberi: ${sim.free[category]}.`, 'enter');
     return true;
@@ -332,7 +334,7 @@ if (document.getElementById('sim-start')) {
     const type = typeCycle[(id - 1) % typeCycle.length];
     const vehicle = { id, type, flow, arrivedAt: sim.now, slot: -1, category: usedCategory({ type }) };
     sim.spawned++;
-    writeLog(`[Ingresso ${flow}] Auto-${id} (${type === 'moto' ? 'moto, categoria standard' : categoryNames[type]}) arriva.`, 'info');
+    writeLog(`[Ingresso ${flow}] Auto-${id} (${vehicleLabels[type]}) arriva.`, 'info');
     if (!enterParking(vehicle)) {
       sim.queue.push(vehicle);
       sim.maxQueue = Math.max(sim.maxQueue, sim.queue.length);
@@ -341,8 +343,8 @@ if (document.getElementById('sim-start')) {
   }
 
   function drainQueues() {
-    // Come semafori distinti: un'attesa VIP non trattiene uno stallo standard.
-    for (const category of ['standard', 'disabled', 'vip']) {
+    // Ogni categoria ha il proprio semaforo: una coda non blocca gli altri tipi di stallo.
+    for (const category of Object.keys(capacities)) {
       while (sim.free[category] > 0) {
         const index = sim.queue.findIndex((vehicle) => vehicle.category === category);
         if (index === -1) break;
@@ -363,9 +365,9 @@ if (document.getElementById('sim-start')) {
   }
 
   function renderSlots() {
-    const entries = [
-      ['standard', 'slots-standard'], ['vip', 'slots-vip'], ['disabled', 'slots-disabled'],
-    ];
+    document.getElementById('parking-capacity').textContent = totalCapacity;
+    document.getElementById('slots-total').textContent = totalCapacity;
+    const entries = Object.keys(capacities).map((category) => [category, `slots-${category}`]);
     for (const [category, id] of entries) {
       const grid = document.getElementById(id);
       grid.innerHTML = sim.slots[category].map((vehicle, index) => `<span class="slot${vehicle ? ' filled' : ''}" title="${vehicle ? `Stallo ${index + 1}: auto ${vehicle.id}` : `Stallo ${index + 1}: libero`}" aria-hidden="true"></span>`).join('');
@@ -373,16 +375,16 @@ if (document.getElementById('sim-start')) {
       count.textContent = sim.free[category];
     }
     document.getElementById('queue-count').textContent = sim.queue.length;
-    const queue = sim.queue.slice(0, 8).map((vehicle) => `<span class="queue-car">A-${vehicle.id} · ${vehicle.type === 'moto' ? 'moto' : categoryNames[vehicle.type]}</span>`).join('');
+    const queue = sim.queue.slice(0, 8).map((vehicle) => `<span class="queue-car">A-${vehicle.id} · ${vehicle.type === 'moto' ? 'moto' : categoryNames[vehicle.category]}</span>`).join('');
     document.getElementById('queue-list').innerHTML = queue || '<span class="empty-queue">Nessuna auto in coda</span>';
-    const occupied = 50 - Object.values(sim.free).reduce((sum, free) => sum + free, 0);
-    document.getElementById('occupancy-fill').style.width = `${(occupied / 50) * 100}%`;
-    document.getElementById('peak-value').textContent = `${((sim.peak / 50) * 100).toFixed(0)}%`;
-    document.querySelector('.occupancy-copy span:first-child').textContent = `${occupied} occupati`;
+    const occupied = totalCapacity - Object.values(sim.free).reduce((sum, free) => sum + free, 0);
+    document.getElementById('occupancy-fill').style.width = `${(occupied / totalCapacity) * 100}%`;
+    document.getElementById('peak-value').textContent = `${((sim.peak / totalCapacity) * 100).toFixed(0)}%`;
+    document.getElementById('occupied-count').textContent = `${occupied} occupati`;
     document.getElementById('average-wait').textContent = sim.waitCount ? `${(sim.waitTotal / sim.waitCount / 1000).toFixed(2)}` : '—';
     document.getElementById('completed-count').textContent = sim.completed;
     document.getElementById('released-count').textContent = `${sim.released} / ${sim.acquired}`;
-    const meanRate = sim.now > 0 ? sim.areaOccupancy / (50 * sim.now) * 100 : 0;
+    const meanRate = sim.now > 0 ? sim.areaOccupancy / (totalCapacity * sim.now) * 100 : 0;
     document.getElementById('mean-utilization').textContent = `${meanRate.toFixed(1)}%`;
     document.getElementById('sim-clock').textContent = `${String(Math.floor(sim.now / 60000)).padStart(2, '0')}:${String(Math.floor((sim.now % 60000) / 1000)).padStart(2, '0')}`;
   }
@@ -396,8 +398,8 @@ if (document.getElementById('sim-start')) {
     document.getElementById('sim-start').disabled = false;
     document.getElementById('sim-start').innerHTML = '<span aria-hidden="true">▶</span> Nuova prova';
     document.getElementById('sim-pause').disabled = true;
-    const meanRate = sim.now > 0 ? sim.areaOccupancy / (50 * sim.now) * 100 : 0;
-    writeLog(`[FINE] ${sim.completed} auto completate; permessi restituiti ${sim.released}/${sim.acquired}; tasso medio ${meanRate.toFixed(1)}%, picco ${(sim.peak / 50 * 100).toFixed(0)}%.`, 'done');
+    const meanRate = sim.now > 0 ? sim.areaOccupancy / (totalCapacity * sim.now) * 100 : 0;
+    writeLog(`[FINE] ${sim.completed} auto completate; permessi restituiti ${sim.released}/${sim.acquired}; tasso medio ${meanRate.toFixed(1)}%, picco ${(sim.peak / totalCapacity * 100).toFixed(0)}%.`, 'done');
     renderSlots();
   }
 
@@ -492,37 +494,71 @@ if (document.getElementById('sim-start')) {
     document.getElementById('sim-log').innerHTML = '<div class="terminal-empty">Log pulito; gli eventi successivi appariranno qui…</div>';
   });
 
-  // Confronto interattivo isolato: mostra l'interleaving dello stesso ultimo stallo.
+  // Confronto guidato e leggibile: ogni passaggio resta visibile 2,5 secondi.
   const replayRace = document.getElementById('race-replay');
+  const pauseRace = document.getElementById('race-pause');
+  const safeSteps = [...document.querySelectorAll('.sim-race-card.safe .race-sim-step')];
+  const unsafeSteps = [...document.querySelectorAll('.sim-race-card.unsafe .race-sim-step')];
+  const result = document.getElementById('sim-race-result');
+  const narrations = [
+    'Passo 1/4: A entra nella sezione critica; senza protezione, A legge 1.',
+    'Passo 2/4: B resta fuori dal mutex; senza protezione, B legge ancora 1.',
+    'Passo 3/4: A porta il valore a 0 e sblocca; le due scritture non protette si sovrappongono.',
+    'Passo 4/4: B trova 0 e attende; senza lock, entrambe le auto risultano ammesse nello stesso stallo: overbooking.'
+  ];
+  const raceStepDelay = 2500;
+  let raceStep = 0;
+  let raceTimer = null;
+  let racePaused = false;
+  let currentNarration = '';
+
+  const advanceRace = () => {
+    raceTimer = null;
+    if (racePaused) return;
+    if (raceStep >= safeSteps.length) {
+      result.textContent = 'Esito: con semaforo + mutex il limite di 1 è rispettato; senza sincronizzazione si verifica overbooking.';
+      replayRace.disabled = false;
+      replayRace.textContent = '▶ Riproduci confronto';
+      pauseRace.disabled = true;
+      pauseRace.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pausa';
+      pauseRace.setAttribute('aria-pressed', 'false');
+      return;
+    }
+    safeSteps.forEach((row, index) => row.classList.toggle('active', index === raceStep));
+    unsafeSteps.forEach((row, index) => row.classList.toggle('active', index === raceStep));
+    currentNarration = narrations[raceStep];
+    result.textContent = currentNarration;
+    raceStep++;
+    raceTimer = window.setTimeout(advanceRace, raceStepDelay);
+  };
+
   replayRace.addEventListener('click', () => {
-    const safeSteps = [...document.querySelectorAll('.sim-race-card.safe .race-sim-step')];
-    const unsafeSteps = [...document.querySelectorAll('.sim-race-card.unsafe .race-sim-step')];
-    const result = document.getElementById('sim-race-result');
-    const narrations = [
-      'Passo 1/4: A entra nella sezione critica; senza protezione, A legge 1.',
-      'Passo 2/4: B resta fuori dal mutex; senza protezione, B legge ancora 1.',
-      'Passo 3/4: A porta il valore a 0 e sblocca; le due scritture non protette si sovrappongono.',
-      'Passo 4/4: B trova 0 e attende; senza lock, entrambe le auto risultano ammesse nello stesso stallo: overbooking.'
-    ];
-    let step = 0;
+    if (raceTimer) window.clearTimeout(raceTimer);
+    raceStep = 0;
+    currentNarration = '';
+    racePaused = false;
     replayRace.disabled = true;
     replayRace.textContent = 'Confronto in corso…';
-    const advance = () => {
-      safeSteps.forEach((row, i) => row.classList.toggle('active', i === step));
-      unsafeSteps.forEach((row, i) => row.classList.toggle('active', i === step));
-      result.textContent = narrations[step];
-      step++;
-      if (step < safeSteps.length) {
-        window.setTimeout(advance, 480);
-      } else {
-        window.setTimeout(() => {
-          result.textContent = 'Esito: con semaforo + mutex il limite di 1 è rispettato; senza sincronizzazione si verifica overbooking.';
-          replayRace.disabled = false;
-          replayRace.textContent = '▶ Riproduci confronto';
-        }, 480);
-      }
-    };
-    advance();
+    pauseRace.disabled = false;
+    pauseRace.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pausa';
+    pauseRace.setAttribute('aria-pressed', 'false');
+    advanceRace();
+  });
+
+  pauseRace.addEventListener('click', () => {
+    if (pauseRace.disabled) return;
+    racePaused = !racePaused;
+    pauseRace.setAttribute('aria-pressed', String(racePaused));
+    if (racePaused) {
+      if (raceTimer) window.clearTimeout(raceTimer);
+      raceTimer = null;
+      pauseRace.innerHTML = '<span aria-hidden="true">▶</span> Riprendi';
+      result.textContent = `In pausa — ${currentNarration}`;
+      return;
+    }
+    pauseRace.innerHTML = '<span aria-hidden="true">Ⅱ</span> Pausa';
+    result.textContent = currentNarration;
+    raceTimer = window.setTimeout(advanceRace, raceStepDelay);
   });
   resetSimulation();
 }

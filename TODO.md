@@ -9,8 +9,8 @@
 
 ## Simulatore nel sito
 - [x] Fornire un simulatore interattivo ispirato alla logica del programma C, con avvio, pausa, azzeramento, velocità regolabile e numero di veicoli.
-- [x] Aggiornare in tempo reale posti standard, VIP e disabili e mostrare la coda.
-- [x] Mostrare un log in stile terminale, statistiche finali (attesa media e tasso di occupazione) e il confronto con/senza sincronizzazione per visualizzare l'overbooking; chiarire che il simulatore browser è JavaScript e non un compilatore C.
+- [x] Aggiornare in tempo reale stalli standard, VIP, accessibili per persone con disabilità, rosa per persone in gravidanza e di ricarica elettrica; mostrare posti liberi e occupati per ciascuna categoria e la coda.
+- [x] Mostrare un log in stile terminale, statistiche finali (attesa media e tasso di occupazione) e il confronto lento con/senza sincronizzazione per visualizzare l'overbooking; consentire pausa e ripresa del confronto; chiarire che il simulatore browser è JavaScript e non un compilatore C.
 
 ## Navigazione, accessibilità e verifica
 - [x] Sostituire il marchio generico con un logo SVG originale, riconoscibile a scala piccola, coerente con il tema dei flussi concorrenti e aggiornato anche nei metadati del progetto.
