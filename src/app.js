@@ -315,7 +315,7 @@ if (document.getElementById('sim-start')) {
     vehicle.category = category;
     vehicle.slot = slot;
     vehicle.enteredAt = sim.now;
-    vehicle.exitAt = sim.now + (2600 + (vehicle.id % 4) * 850);
+    vehicle.exitAt = sim.now + (3400 + (vehicle.id % 4) * 1000); // 3,4–6,4 s per rendere visibili brevi attese.
     vehicle.wait = sim.now - vehicle.arrivedAt;
     sim.active.push(vehicle);
     sim.acquired++;
