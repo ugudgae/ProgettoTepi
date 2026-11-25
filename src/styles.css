@@ -56,3 +56,7 @@ details code{overflow-wrap:anywhere}
   .sim-buttons .button-ghost{grid-column:1/-1}
   .sim-hint{grid-column:1}
 }
+
+/* Stato della pagina corrente nei menu multi-pagina. */
+.top-links a[aria-current="page"]{color:var(--green-dark);text-decoration:underline;text-decoration-color:#b6cbb9;text-underline-offset:6px}
+.mobile-nav a[aria-current="page"]{border-radius:4px;background:var(--green-pale);color:var(--green-dark);font-weight:700}

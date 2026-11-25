@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="it"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f4f7f6" name="theme-color"/>
+<meta content="Un esempio interattivo di race condition: due thread competono per lo stesso stallo." name="description"/>
+<link href="/logo.svg" rel="icon" type="image/svg+xml"/>
+
+<link href="/src/styles.css" rel="stylesheet"/>
+<title>Race condition | Parcheggio concorrente</title>
+</head><body><a class="skip-link" href="#contenuto">Salta al contenuto</a><header class="topbar">
+<a aria-label="Parcheggio concorrente, inizio" class="brand" href="/">
+<img alt="" height="38" src="/logo.svg" width="38"/>
+<span><strong>Parcheggio</strong><small>LAB DI SISTEMI</small></span>
+</a>
+<nav aria-label="Navigazione principale" class="top-links">
+<a href="/sistema/">Il sistema</a><a aria-current="page" href="/race-condition/">Race condition</a><a href="/sincronizzazione/">Sincronizzazione</a><a href="/codice/">Codice C</a><a href="/simulatore/">Simulatore</a><a href="/verifica/">Verifica</a>
+</nav>
+<a class="top-cta" href="/simulatore/">Avvia il laboratorio <span aria-hidden="true">↗</span></a>
+</header><nav aria-label="Indice di navigazione mobile" class="mobile-nav"><a href="/sistema/">Modello</a><a aria-current="page" href="/race-condition/">Race</a><a href="/sincronizzazione/">Sincronizzazione</a><a href="/codice/">Codice C</a><a href="/simulatore/">Simulatore</a><a href="/verifica/">Verifica</a></nav><div aria-hidden="true" class="reading-progress"><span id="reading-progress-fill"></span></div><aside aria-label="Indice della pagina" class="reading-rail">
+<div class="rail-label">IN QUESTO LAB</div>
+<a class="rail-link" href="/"><i>00</i> Panoramica</a>
+<a class="rail-link" href="/sistema/"><i>01</i> Il modello</a>
+<a aria-current="page" class="rail-link active" href="/race-condition/"><i>02</i> Race condition</a>
+<a class="rail-link" href="/sincronizzazione/"><i>03</i> Sincronizzazione</a>
+<a class="rail-link" href="/codice/"><i>04</i> Codice C</a>
+<a class="rail-link" href="/simulatore/"><i>05</i> Simulatore</a>
+<a class="rail-link" href="/verifica/"><i>06</i> Verifica</a>
+<div class="rail-progress-copy"><span id="reading-percent">0%</span><span>completato</span></div>
+</aside><main id="contenuto"><section aria-labelledby="race-title" class="race-section" id="race">
+<div class="section-wrap">
+<header class="section-heading race-heading"><div><div class="section-kicker">02 / ANATOMIA DEL BUG</div><h2 id="race-title">La race condition:<br/><em>un controllo, due vincitori.</em></h2></div><p>Con un solo posto rimasto, le operazioni “leggi”, “controlla” e “decrementa” non sono atomiche. Se due thread si alternano nel momento sbagliato, entrambi credono di aver vinto.</p></header>
+<div class="race-stage"><div class="race-code-card"><div class="card-topline"><span>VERSIONE INGENUA · SENZA LOCK</span><span class="code-language">C · PSEUDOCODICE</span></div><pre><code>if (posti_liberi &gt; 0) {
+    posti_liberi--;
+    assegna_stallo();
+}</code></pre><p>Il controllo e la modifica dello stato sono due passi separati. Un’interruzione tra i due lascia aperta la gara.</p></div>
+<div aria-label="Interleaving di due thread sulla stessa variabile" class="race-timeline"><div class="timeline-head"><span>SEQUENZA DI OPERAZIONI</span><span>posti_liberi iniziale = 1</span></div><div class="timeline-row"><b class="thread-tag tag-a">THREAD A</b><span>legge 1</span><span class="timeline-state">A vede “libero”</span></div><div class="timeline-row"><b class="thread-tag tag-b">THREAD B</b><span>legge 1</span><span class="timeline-state">B vede “libero”</span></div><div class="timeline-row"><b class="thread-tag tag-a">THREAD A</b><span>scrive 0</span><span class="timeline-state">prenota lo stallo</span></div><div class="timeline-row danger-row"><b class="thread-tag tag-b">THREAD B</b><span>scrive 0</span><span class="timeline-state">crede di prenotarlo</span></div><div class="race-outcome" id="race-outcome"><span aria-hidden="true">!</span><strong>OVERBOOKING</strong><span>due auto, uno stallo</span></div></div>
+</div>
+<div class="race-control"><div><b>Confronta i due esiti</b><span>Il mutex fa diventare il controllo e l’aggiornamento un’unica operazione logica.</span></div><div aria-label="Modalità del diagramma race condition" class="segmented-control" role="group"><button aria-pressed="true" class="selected" data-race-mode="unsafe" type="button">Senza mutex</button><button aria-pressed="false" data-race-mode="safe" type="button">Con mutex</button></div></div>
+<figure class="race-image"><img alt="Due auto che cercano uno stallo nello stesso momento: visualizzazione del conflitto sullo stato condiviso." height="768" loading="lazy" src="/images/race-car-a.webp" width="1376"/><figcaption><span>FIG. 03</span> Il dominio è semplice; l’ordine delle operazioni no.</figcaption></figure>
+<div class="callout callout-warm"><span class="callout-icon">i</span><p><strong>Il problema non è il test che arriva troppo tardi.</strong> La verifica `posti_liberi &gt; 0` e la successiva scrittura condividono una precondizione. Devono essere protette insieme; rendere atomico solo il decremento non basta.</p></div>
+</div>
+</section><footer class="site-footer"><div class="footer-brand"><img alt="" height="34" src="/logo.svg" width="34"/><span><strong>Parcheggio concorrente</strong><small>Un laboratorio interattivo di sistemi</small></span></div><p>Codice POSIX testato con GCC · sorgente Win32 commentato · simulazione didattica in JavaScript.</p><a href="/">Inizio pagina ↑</a></footer></main><script src="/src/app.js" type="module"></script></body></html>

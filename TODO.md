@@ -23,3 +23,7 @@
 - [x] Ricreare il sito web a partire dall’archivio fornito, preservando contenuti, struttura, asset visivi e interazioni presenti nei sorgenti.
 - [x] Verificare che la Preview interattiva si carichi e che le interazioni principali rispondano correttamente.
 - [x] Salvare il progetto come checkpoint WebDev e lasciarlo non pubblicato.
+
+## Navigazione multi-pagina
+- [x] I link del menu superiore e del menu mobile navigano tra pagine interne distinte, non tra ancore nella stessa pagina, e restano nella stessa scheda del browser.
+- [x] Le pagine distinte conservano contenuti, immagini e interazioni originali: modello, race condition, sincronizzazione, codice C, simulatore e verifica.

@@ -1,157 +1,46 @@
 <!doctype html>
-<html lang="it">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f4f7f6" />
-    <meta name="description" content="Laboratorio interattivo di sistemi concorrenti: parcheggio multipiano, race condition, semafori, mutex e codice C eseguibile con pthread." />
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-    <link rel="preload" as="image" href="/images/hero-parking.webp" fetchpriority="high" />
-    <link rel="stylesheet" href="/src/styles.css" />
-    <title>Parcheggio concorrente — laboratorio di sistemi</title>
-  </head>
-  <body>
-    <a class="skip-link" href="#contenuto">Salta al contenuto</a>
-    <header class="topbar">
-      <a class="brand" href="#inizio" aria-label="Parcheggio concorrente, inizio">
-        <img src="/logo.svg" width="38" height="38" alt="" />
-        <span><strong>Parcheggio</strong><small>LAB DI SISTEMI</small></span>
-      </a>
-      <nav class="top-links" aria-label="Navigazione principale">
-        <a href="#sistema">Il sistema</a><a href="#race">Race condition</a><a href="#sincronizzazione">Sincronizzazione</a><a href="#codice">Codice C</a><a href="#simulatore">Simulatore</a><a href="#verifica">Verifica</a>
-      </nav>
-      <a class="top-cta" href="#simulatore">Avvia il laboratorio <span aria-hidden="true">↗</span></a>
-    </header>
-    <nav class="mobile-nav" aria-label="Indice di navigazione mobile"><a href="#sistema">Modello</a><a href="#race">Race</a><a href="#sincronizzazione">Sincronizzazione</a><a href="#codice">Codice C</a><a href="#simulatore">Simulatore</a><a href="#verifica">Verifica</a></nav>
-
-    <div class="reading-progress" aria-hidden="true"><span id="reading-progress-fill"></span></div>
-    <aside class="reading-rail" aria-label="Indice della pagina">
-      <div class="rail-label">IN QUESTO LAB</div>
-      <a class="rail-link active" href="#inizio"><i>00</i> Panoramica</a>
-      <a class="rail-link" href="#sistema"><i>01</i> Il modello</a>
-      <a class="rail-link" href="#race"><i>02</i> Race condition</a>
-      <a class="rail-link" href="#sincronizzazione"><i>03</i> Sincronizzazione</a>
-      <a class="rail-link" href="#codice"><i>04</i> Codice C</a>
-      <a class="rail-link" href="#simulatore"><i>05</i> Simulatore</a>
-      <a class="rail-link" href="#verifica"><i>06</i> Verifica</a>
-      <div class="rail-progress-copy"><span id="reading-percent">0%</span><span>completato</span></div>
-    </aside>
-
-    <main id="contenuto">
-      <section class="hero section-wrap" id="inizio" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> LABORATORIO · SISTEMI CONCORRENTI</div>
-          <h1 id="hero-title">Un parcheggio.<br /><em>Molti thread.</em><br />Un solo stato.</h1>
-          <p class="hero-lede">Segui il viaggio dal problema fisico al codice C: scopri come un semaforo limita gli ingressi, come un mutex mantiene coerenti i dati e perché una riga apparentemente semplice può nascondere una race condition.</p>
-          <div class="hero-actions"><a class="button button-dark" href="#sistema">Esplora il progetto <span aria-hidden="true">↓</span></a><a class="text-link" href="#codice">Vai al codice C <span aria-hidden="true">↗</span></a></div>
-          <div class="hero-facts"><div><strong>50</strong><span>stalli, 3 categorie</span></div><div><strong>20</strong><span>veicoli in due flussi</span></div><div><strong>C</strong><span>Win32 e pthread</span></div></div>
-        </div>
-        <figure class="hero-visual">
-          <img src="/images/hero-parking.webp" alt="Parcheggio multipiano con file di stalli: il contesto fisico dell'esercizio di concorrenza." width="1024" height="1024" fetchpriority="high" />
-          <figcaption><span class="caption-index">FIG. 01</span> Una capacità finita, più ingressi indipendenti.</figcaption>
-          <div class="hero-sticker"><span class="sticker-pulse"></span><span><b>SIMULAZIONE LIVE</b><small>il flusso è sotto il tuo controllo</small></span></div>
-        </figure>
-        <div class="hero-scroll" aria-hidden="true"><span></span> SCORRI PER ESPLORARE</div>
-      </section>
-
-      <section class="intro-strip" aria-label="Obiettivo del laboratorio">
-        <div class="section-wrap intro-inner"><span class="section-kicker">IL PROBLEMA IN UNA FRASE</span><p>Far entrare ogni auto ammessa <strong>una sola volta</strong>, senza superare la capienza, anche quando gli arrivi si sovrappongono.</p><span class="intro-mark" aria-hidden="true">01—06</span></div>
-      </section>
-
-      <section class="content-section section-wrap" id="sistema" aria-labelledby="system-title">
-        <header class="section-heading">
-          <div><div class="section-kicker">01 / MODELLO DEL SISTEMA</div><h2 id="system-title">Tradurre il parcheggio<br /><em>in risorse e regole.</em></h2></div>
-          <p>Il parcheggio è un laboratorio efficace perché rende visibili i due ingredienti della concorrenza: attività indipendenti che procedono nello stesso intervallo e risorse condivise ma limitate.</p>
-        </header>
-        <div class="system-grid">
-          <article class="system-story"><div class="story-number">A / GLI ATTORI</div><h3>Un veicolo, un thread.</h3><p>Ogni auto è un’attività indipendente: arriva quando vuole, può mettersi in coda, occupa uno stallo per un tempo variabile e infine esce. Lo scheduler decide l’ordine d’esecuzione; il programma non può prevederlo.</p><p>Due flussi di ingresso generano auto in parallelo. Il loro lavoro si intreccia con quello dei thread dei veicoli e con le uscite di chi libera uno stallo.</p><div class="flow-diagram" aria-label="Due flussi indipendenti alimentano thread di veicoli che condividono il parcheggio"><div class="flow-source">INGRESSO A<small>ogni 300 ms</small></div><div class="flow-source">INGRESSO B<small>ogni 400 ms</small></div><div class="flow-arrows" aria-hidden="true">↘　↗</div><div class="flow-gate">THREAD<br />AUTO <b>× 20</b></div><div class="flow-arrows" aria-hidden="true">→</div><div class="flow-target">PARCHEGGIO<br /><small>stato condiviso</small></div></div></article>
-          <figure class="story-image"><img src="/images/parking-entrance.webp" alt="Ingresso e corsia di un parcheggio, metafora dei flussi che competono per gli stalli." width="1376" height="768" loading="lazy" /><figcaption><span>FIG. 02</span> Due flussi possono arrivare quasi contemporaneamente.</figcaption></figure>
-        </div>
-        <div class="capacity-block">
-          <div class="capacity-intro"><div class="story-number">B / LE RISORSE</div><h3>La capienza è per categoria.</h3><p>Il semaforo non regola solo il totale: ogni veicolo consuma un permesso della propria categoria. Nel modello dell’allegato, la moto condivide gli stalli standard.</p><div class="equation">35 + 10 + 5 <span>= 50</span></div></div>
-          <div class="capacity-list">
-            <div class="capacity-row"><div class="capacity-label"><span class="category-mark standard"></span><div><strong>Standard</strong><small>auto standard + moto</small></div></div><div class="capacity-bar"><span style="--fill:70%"></span></div><b class="capacity-value">35</b></div>
-            <div class="capacity-row"><div class="capacity-label"><span class="category-mark vip"></span><div><strong>VIP</strong><small>accesso riservato</small></div></div><div class="capacity-bar"><span style="--fill:20%"></span></div><b class="capacity-value">10</b></div>
-            <div class="capacity-row"><div class="capacity-label"><span class="category-mark accessible"></span><div><strong>Disabili</strong><small>categoria dedicata</small></div></div><div class="capacity-bar"><span style="--fill:10%"></span></div><b class="capacity-value">05</b></div>
-          </div>
-        </div>
-        <div class="invariant-band"><span class="invariant-label">INVARIANTE</span><code>0 ≤ occupati ≤ 50</code><span class="invariant-sep" aria-hidden="true">·</span><code>liberi = 50 − occupati</code><p>Ogni permesso acquisito deve essere restituito una sola volta.</p></div>
-        <div class="concept-columns"><article><span class="mini-label">CONCORRENZA</span><p>Più attività avanzano nello stesso intervallo temporale, con un ordine d’esecuzione variabile.</p></article><article><span class="mini-label">PARALLELISMO</span><p>Attività eseguite nello stesso istante su più core; non è necessario perché esista una race condition.</p></article><article><span class="mini-label">STATO CONDIVISO</span><p>Contatori, mappa degli stalli, coda e pannello: dati osservati o modificati da più thread.</p></article></div>
-      </section>
-
-      <section class="race-section" id="race" aria-labelledby="race-title">
-        <div class="section-wrap">
-          <header class="section-heading race-heading"><div><div class="section-kicker">02 / ANATOMIA DEL BUG</div><h2 id="race-title">La race condition:<br /><em>un controllo, due vincitori.</em></h2></div><p>Con un solo posto rimasto, le operazioni “leggi”, “controlla” e “decrementa” non sono atomiche. Se due thread si alternano nel momento sbagliato, entrambi credono di aver vinto.</p></header>
-          <div class="race-stage"><div class="race-code-card"><div class="card-topline"><span>VERSIONE INGENUA · SENZA LOCK</span><span class="code-language">C · PSEUDOCODICE</span></div><pre><code>if (posti_liberi &gt; 0) {
-    posti_liberi--;
-    assegna_stallo();
-}</code></pre><p>Il controllo e la modifica dello stato sono due passi separati. Un’interruzione tra i due lascia aperta la gara.</p></div>
-            <div class="race-timeline" aria-label="Interleaving di due thread sulla stessa variabile"><div class="timeline-head"><span>SEQUENZA DI OPERAZIONI</span><span>posti_liberi iniziale = 1</span></div><div class="timeline-row"><b class="thread-tag tag-a">THREAD A</b><span>legge 1</span><span class="timeline-state">A vede “libero”</span></div><div class="timeline-row"><b class="thread-tag tag-b">THREAD B</b><span>legge 1</span><span class="timeline-state">B vede “libero”</span></div><div class="timeline-row"><b class="thread-tag tag-a">THREAD A</b><span>scrive 0</span><span class="timeline-state">prenota lo stallo</span></div><div class="timeline-row danger-row"><b class="thread-tag tag-b">THREAD B</b><span>scrive 0</span><span class="timeline-state">crede di prenotarlo</span></div><div class="race-outcome" id="race-outcome"><span aria-hidden="true">!</span><strong>OVERBOOKING</strong><span>due auto, uno stallo</span></div></div>
-          </div>
-          <div class="race-control"><div><b>Confronta i due esiti</b><span>Il mutex fa diventare il controllo e l’aggiornamento un’unica operazione logica.</span></div><div class="segmented-control" role="group" aria-label="Modalità del diagramma race condition"><button type="button" class="selected" data-race-mode="unsafe" aria-pressed="true">Senza mutex</button><button type="button" data-race-mode="safe" aria-pressed="false">Con mutex</button></div></div>
-          <figure class="race-image"><img src="/images/race-car-a.webp" alt="Due auto che cercano uno stallo nello stesso momento: visualizzazione del conflitto sullo stato condiviso." width="1376" height="768" loading="lazy" /><figcaption><span>FIG. 03</span> Il dominio è semplice; l’ordine delle operazioni no.</figcaption></figure>
-          <div class="callout callout-warm"><span class="callout-icon">i</span><p><strong>Il problema non è il test che arriva troppo tardi.</strong> La verifica `posti_liberi > 0` e la successiva scrittura condividono una precondizione. Devono essere protette insieme; rendere atomico solo il decremento non basta.</p></div>
-        </div>
-      </section>
-
-      <section class="content-section section-wrap" id="sincronizzazione" aria-labelledby="sync-title">
-        <header class="section-heading"><div><div class="section-kicker">03 / SINCRONIZZAZIONE</div><h2 id="sync-title">Il semaforo conta.<br /><em>Il mutex coordina.</em></h2></div><p>Le due primitive risolvono problemi diversi e lavorano insieme. Il semaforo riserva capacità per categoria; il mutex serializza le brevi operazioni che mantengono coerenti i dati visibili.</p></header>
-        <div class="sync-grid">
-          <article class="sync-card sync-semaphore"><div class="sync-card-header"><span class="primitive-index">PRIMITIVA 01</span><span class="primitive-icon" aria-hidden="true">S</span></div><h3>Semaforo contatore</h3><p>Memorizza quanti permessi sono ancora disponibili. `sem_wait` / `WaitForSingleObject` consuma un permesso; se il contatore è zero, il thread si blocca senza girare a vuoto. L’uscita chiama `sem_post` / `ReleaseSemaphore` per restituirlo.</p><div class="permit-visual" aria-label="Tre permessi del semaforo: due liberi e uno acquisito"><span class="permit-dot active">✓</span><span class="permit-dot active">✓</span><span class="permit-dot used">A</span><span class="permit-caption">permessi → posti disponibili</span></div><div class="primitive-foot"><code>sem_wait(&amp;posti)</code><code>sem_post(&amp;posti)</code></div></article>
-          <article class="sync-card sync-mutex"><div class="sync-card-header"><span class="primitive-index">PRIMITIVA 02</span><span class="primitive-icon lock-icon" aria-hidden="true">▣</span></div><h3>Mutex / sezione critica</h3><p>Garantisce che al massimo un thread alla volta modifichi contatori, coda e pannello. La regione protetta deve restare breve: la sosta dell’auto non va mai eseguita mentre si possiede il lock.</p><div class="mutex-visual"><div class="mutex-queue"><span>THREAD A</span><span>THREAD B</span><span>THREAD C</span></div><span class="mutex-arrow">→</span><div class="mutex-gate">SEZIONE<br />CRITICA</div></div><div class="primitive-foot"><code>pthread_mutex_lock(&amp;m)</code><code>pthread_mutex_unlock(&amp;m)</code></div></article>
-        </div>
-        <div class="order-panel"><span class="order-title">PROTOCOLLO DI INGRESSO</span><div class="order-steps"><div><i>01</i><b>wait</b><small>prenota capacità</small></div><span aria-hidden="true">→</span><div><i>02</i><b>lock</b><small>entra nella sezione critica</small></div><span aria-hidden="true">→</span><div><i>03</i><b>aggiorna</b><small>mappa + pannello</small></div><span aria-hidden="true">→</span><div><i>04</i><b>unlock</b><small>rilascia il mutex</small></div><span aria-hidden="true">→</span><div><i>05</i><b>sosta</b><small>fuori dal lock</small></div></div></div>
-        <div class="theory-details"><details><summary>Mutua esclusione, progresso e attesa limitata</summary><div><p>Una soluzione corretta alla sezione critica dovrebbe assicurare tre proprietà: <strong>mutua esclusione</strong> (non entrano due thread nello stesso tratto), <strong>progresso</strong> (se nessuno è dentro, una richiesta non resta sospesa senza motivo) e <strong>attesa limitata</strong> (un thread non viene superato all’infinito).</p><p>Un semaforo non garantisce da solo una coda FIFO o fairness stretta. In questo esercizio si cerca correttezza della capienza; se la politica di precedenza è un requisito, va modellata esplicitamente.</p></div></details><details><summary>Deadlock: come evitarlo in questo modello</summary><div><p>Un deadlock può nascere se un thread conserva il mutex mentre attende un permesso che un thread in uscita non riesce a restituire. Per questo la capacità si attende <em>prima</em> di acquisire il mutex; il lock è tenuto soltanto per aggiornare i dati e poi rilasciato prima della sosta.</p><p>Usare un ordine coerente delle primitive e rilasciare ogni permesso su tutti i percorsi d’errore impedisce che una risorsa resti bloccata per sempre.</p></div></details><details><summary>Atomicità e visibilità</summary><div><p>Il mutex non rende una funzione magica o istantanea: stabilisce un ordine di accesso e fa sì che le modifiche completate siano osservabili dal thread successivo che acquisisce lo stesso lock. Per questo tutte le letture e scritture dello stato condiviso devono seguire lo stesso protocollo.</p></div></details><details><summary>Prestazioni: costo, attesa e occupazione</summary><div><p>La sincronizzazione ha un costo di scheduling e accesso ai lock, ma un semaforo bloccante evita che il thread consumi CPU controllando di continuo se un posto è libero. Per mantenere la soluzione efficiente, il mutex protegge solo gli aggiornamenti brevi: stampe, allocazioni e sosta avvengono fuori dalla sezione critica.</p><p><strong>Occupazione media nel tempo.</strong> Si calcola integrando stalli × secondi e dividendo per capacità × durata complessiva. È una media temporale, non una fotografia finale.</p><p><code>occupazione_media = stalli_secondi_occupati / (50 × durata) × 100</code></p><p><strong>Picco di occupazione.</strong> È il massimo numero di stalli usati in contemporanea diviso per 50; completa la media, ma non la sostituisce. L’attesa media in coda misura invece il tempo fra arrivo e acquisizione del permesso.</p><p><code>picco = max_occupati / 50 × 100</code></p><p>Per un confronto di throughput si contano le auto completate per unità di tempo. Le durate vanno misurate con un orologio monotono (`CLOCK_MONOTONIC` o `GetTickCount64`), non sottraendo timestamp civili a bassa risoluzione.</p></div></details></div>
-      </section>
-
-      <section class="code-section" id="codice" aria-labelledby="code-title">
-        <div class="section-wrap"><header class="section-heading code-heading"><div><div class="section-kicker">04 / IL PROGRAMMA</div><h2 id="code-title">Stessa logica.<br /><em>Due ambienti C.</em></h2></div><p>Il programma mostra la stessa logica di sincronizzazione in due ambienti: API Win32 e POSIX con pthread, compilabile con GCC. Puoi consultare, copiare o scaricare entrambi i sorgenti commentati.</p></header>
-          <div class="code-workbench"><div class="code-toolbar"><div class="code-tabs" role="tablist" aria-label="Versione del programma C"><button class="code-tab active" id="tab-win32" role="tab" aria-selected="true" aria-controls="code-panel" tabindex="0" data-code="win32">Windows · Win32</button><button class="code-tab" id="tab-pthread" role="tab" aria-selected="false" aria-controls="code-panel" tabindex="-1" data-code="pthread">Linux/macOS · pthread</button></div><div class="code-actions"><span class="code-status"><i></i> sorgente completo</span><button class="small-action" id="copy-code" type="button"><span aria-hidden="true">⧉</span> Copia</button><a class="small-action download-action" id="download-code" href="/code/parcheggio_win32.c" download>Scarica .c</a></div></div>
-            <div class="code-caption" id="code-caption"><div><strong>API Win32</strong><span>Esempio completo in C per Windows, con commenti su sincronizzazione, thread e statistiche.</span></div><code>cl /std:c11 /W4 /O2 parcheggio_win32.c</code></div>
-            <div class="code-view" id="code-panel" role="tabpanel" aria-labelledby="tab-win32" tabindex="0"><div class="code-loading">Caricamento del sorgente C…</div></div>
-          </div>
-          <div class="code-notes"><div class="code-notes-heading"><div><span class="section-kicker">LE ISTRUZIONI CHE CONTANO</span><h3>Leggere il codice, non solo guardarlo.</h3></div><p>Seleziona una primitiva per vedere cosa fa, quale stato protegge e cosa può andare storto.</p></div><div class="explain-grid" id="explain-grid">
-            <button class="explain-card selected" data-explain="create"><span class="explain-number">01</span><code>CreateSemaphore</code><span>Capienza e permessi</span></button><button class="explain-card" data-explain="wait"><span class="explain-number">02</span><code>WaitForSingleObject</code><span>Attesa senza polling</span></button><button class="explain-card" data-explain="critical"><span class="explain-number">03</span><code>EnterCriticalSection</code><span>Stato coerente</span></button><button class="explain-card" data-explain="thread"><span class="explain-number">04</span><code>CreateThread</code><span>Attività indipendenti</span></button><button class="explain-card" data-explain="release"><span class="explain-number">05</span><code>ReleaseSemaphore</code><span>Restituire la capacità</span></button><button class="explain-card" data-explain="stats"><span class="explain-number">06</span><code>difftime / occupazione</code><span>Misure sensate</span></button>
-          </div><div class="explain-detail" id="explain-detail" aria-live="polite"></div></div>
-          <div class="compile-note"><span class="compile-terminal">$</span><div><strong>Per eseguirlo sul tuo computer</strong><p>Win32 si compila su Windows con Visual Studio o MinGW. La versione pthread si compila su Linux/macOS con GCC: <code>gcc -std=c11 -Wall -Wextra -O2 -pthread parcheggio_pthread.c -o parcheggio</code>, poi <code>./parcheggio</code>.</p></div><a href="/code/parcheggio_pthread.c" download class="text-link">Scarica pthread ↗</a></div>
-          <p class="browser-run-note"><strong>Nota trasparente:</strong> il simulatore qui sotto gira nel browser in JavaScript e riproduce la stessa logica di categorie, permessi, coda, mutex e uscite. Non dichiara di compilare il C nel browser: per eseguire i sorgenti C nativi usa i comandi sopra.</p>
-        </div>
-      </section>
-
-      <section class="simulator-section" id="simulatore" aria-labelledby="sim-title">
-        <div class="section-wrap"><header class="section-heading sim-heading"><div><div class="section-kicker">05 / LABORATORIO INTERATTIVO</div><h2 id="sim-title">Ora scegli tu<br /><em>il ritmo degli arrivi.</em></h2></div><p>Avvia due ingressi concorrenti e osserva ogni auto mentre attende, occupa uno stallo e lo restituisce. La capacità resta divisa per categoria come nel codice C.</p></header>
-          <div class="sim-layout"><div class="sim-controls-panel" role="group" aria-labelledby="sim-controls-title">
-            <div class="sim-panel-heading"><div><span>IMPOSTAZIONI DELLA PROVA</span><strong id="sim-controls-title">Scegli i parametri, poi avvia</strong></div><span class="sim-led" id="sim-led"></span></div>
-            <div class="sim-control-field"><div class="sim-control-heading"><div><label class="control-label" for="vehicle-count">Numero di veicoli</label><p class="control-help" id="vehicle-count-help">Totale generato dai due ingressi concorrenti.</p></div><output class="control-value" id="vehicle-count-value" for="vehicle-count">24 <span>veicoli</span></output></div><input id="vehicle-count" type="range" min="8" max="60" step="4" value="24" aria-describedby="vehicle-count-help" aria-valuetext="24 veicoli" /><div class="range-labels"><span>8 veicoli</span><span>60 veicoli</span></div></div>
-            <div class="sim-control-field"><div class="sim-control-heading"><div><label class="control-label" for="speed-range">Velocità della simulazione</label><p class="control-help" id="speed-help">1× è il tempo standard; un valore più alto accelera la prova.</p></div><output class="control-value" id="speed-output" for="speed-range"><span id="speed-value">1,5</span><span>×</span></output></div><input id="speed-range" type="range" min="0.5" max="4" step="0.5" value="1.5" aria-describedby="speed-help" aria-valuetext="1,5 volte più veloce" /><div class="range-labels"><span>0,5× · lenta</span><span>4× · veloce</span></div></div>
-            <div class="sim-buttons" role="group" aria-label="Comandi della simulazione"><button class="button button-green" id="sim-start" type="button"><span aria-hidden="true">▶</span> Avvia</button><button class="button button-soft" id="sim-pause" type="button" disabled><span aria-hidden="true">Ⅱ</span> Pausa</button><button class="button button-ghost" id="sim-reset" type="button"><span aria-hidden="true">↻</span> Azzera</button></div>
-            <p class="sim-hint"><strong>Consiglio per l’esperimento.</strong> Più veicoli aumentano la probabilità di attesa nelle categorie con meno stalli.</p>
-          </div>
-            <div class="sim-dashboard"><div class="dashboard-top"><div><span class="section-kicker">PARCHEGGIO · CAPACITÀ 50</span><strong id="sim-status">Pronto per la prova</strong></div><span class="sim-time">T+ <b id="sim-clock">00:00</b></span></div>
-              <div class="live-categories" id="live-categories">
-                <article class="live-category" data-category="standard"><div class="live-category-head"><span class="category-mark standard"></span><strong>Standard</strong><span class="live-count"><b>35</b> / 35 liberi</span></div><div class="slot-grid" id="slots-standard" aria-label="Stalli standard"></div></article>
-                <article class="live-category" data-category="vip"><div class="live-category-head"><span class="category-mark vip"></span><strong>VIP</strong><span class="live-count"><b>10</b> / 10 liberi</span></div><div class="slot-grid" id="slots-vip" aria-label="Stalli VIP"></div></article>
-                <article class="live-category" data-category="disabled"><div class="live-category-head"><span class="category-mark accessible"></span><strong>Disabili</strong><span class="live-count"><b>5</b> / 5 liberi</span></div><div class="slot-grid" id="slots-disabled" aria-label="Stalli per disabili"></div></article>
-              </div>
-              <div class="dashboard-bottom"><div class="queue-block"><div class="dashboard-label">IN ATTESA <b id="queue-count">0</b></div><div id="queue-list" class="queue-list"><span class="empty-queue">Nessuna auto in coda</span></div></div><div class="occupancy-block"><div class="dashboard-label">PICCO OCCUPAZIONE <b id="peak-value">0%</b></div><div class="occupancy-track"><span id="occupancy-fill"></span></div><div class="occupancy-copy"><span>0 occupati</span><span>50 stalli</span></div></div></div>
-            </div></div>
-          <div class="sim-results"><div class="result-number"><span>ATTESA MEDIA</span><strong id="average-wait">—</strong><small>secondi · auto ammesse</small></div><div class="result-number"><span>VEICOLI COMPLETATI</span><strong id="completed-count">0</strong><small>ingresso + uscita</small></div><div class="result-number"><span>TASSO OCCUPAZIONE</span><strong id="mean-utilization">0%</strong><small>media nel tempo</small></div><div class="result-number"><span>PERMESSI RESTITUITI</span><strong id="released-count">0 / 0</strong><small>acquire = release</small></div></div>
-          <div class="terminal-panel"><div class="terminal-heading"><div><span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span><strong>EVENT LOG</strong></div><button id="clear-log" type="button" class="terminal-clear">Pulisci log</button></div><div class="terminal-body" id="sim-log" role="log" aria-live="off" aria-relevant="additions text"><div class="terminal-empty">Il log mostrerà le operazioni eseguite dai thread…</div></div></div>
-          <div class="sim-explain"><span class="mini-label">COSA STAI OSSERVANDO</span><p>Ogni “auto” è un task virtuale: la coda viene aggiornata se il semaforo della categoria è esaurito; l’ingresso e l’uscita modificano contatore e pannello in una sezione critica; al termine, la somma dei permessi torna alla capienza iniziale. La simulazione è didattica e deterministica, non un compilatore C.</p></div>
-          <section class="sim-race-lab" aria-labelledby="sim-race-title"><div class="sim-race-head"><div><span class="mini-label">ESPERIMENTO RAPIDO · UN SOLO STALLO</span><h3 id="sim-race-title">La stessa situazione, due esiti.</h3></div><button class="small-action race-replay" id="race-replay" type="button">▶ Riproduci confronto</button></div><div class="sim-race-grid"><article class="sim-race-card safe"><div class="sim-race-label"><span>CON SEMAFORO + MUTEX</span><b>stato protetto</b></div><ol><li class="race-sim-step"><i>01</i><span>A acquisisce il mutex</span></li><li class="race-sim-step"><i>02</i><span>A legge 1, decrementa a 0</span></li><li class="race-sim-step"><i>03</i><span>A rilascia il mutex</span></li><li class="race-sim-step"><i>04</i><span>B legge 0 e si mette in attesa</span></li></ol><div class="race-sim-outcome">✓ <strong>Capienza rispettata</strong></div></article><article class="sim-race-card unsafe"><div class="sim-race-label"><span>SENZA SINCRONIZZAZIONE</span><b>lettura / scrittura in gara</b></div><ol><li class="race-sim-step"><i>01</i><span>A legge posti_liberi = 1</span></li><li class="race-sim-step"><i>02</i><span>B legge posti_liberi = 1</span></li><li class="race-sim-step"><i>03</i><span>entrambi scrivono 0</span></li><li class="race-sim-step"><i>04</i><span>A e B entrano nello stesso stallo</span></li></ol><div class="race-sim-outcome">! <strong>OVERBOOKING · 2 auto, 1 posto</strong></div></article></div><p class="sim-race-result" id="sim-race-result" aria-live="polite">Riproduci i passaggi per seguire l’interleaving: la prova usa un esempio isolato da uno stallo.</p></section>
-        </div>
-      </section>
-
-      <section class="content-section section-wrap" id="verifica" aria-labelledby="verify-title">
-        <header class="section-heading"><div><div class="section-kicker">06 / VERIFICA E CORRETTEZZA</div><h2 id="verify-title">Il risultato si prova<br /><em>con le invarianti.</em></h2></div><p>Un test che “finisce senza errori” non basta. Occorre controllare le relazioni che devono rimanere vere durante l’esecuzione e i casi in cui la capacità si esaurisce.</p></header>
-        <div class="test-grid"><article class="test-card"><span class="test-index">T01</span><h3>Capienza per categoria</h3><p>All’ingresso di ogni auto, il valore libero relativo alla categoria non scende sotto zero.</p><code>0 ≤ occupati_categoria ≤ N_categoria</code></article><article class="test-card"><span class="test-index">T02</span><h3>Posto recuperato</h3><p>Ogni uscita restituisce un solo permesso, dopo aver aggiornato contatori e pannello.</p><code>acquire − release = occupati</code></article><article class="test-card"><span class="test-index">T03</span><h3>Stato coerente</h3><p>Il totale libero esposto dal pannello è la somma dei posti liberi nelle tre categorie; la capienza fissa è 50 stalli.</p><code>liberi = liberi_std + liberi_VIP + liberi_disabili</code><br><code>capienza = 35 + 10 + 5 = 50</code></article><article class="test-card"><span class="test-index">T04</span><h3>Join e pulizia</h3><p>Prima di distruggere semafori e mutex, il main aspetta i due produttori e tutti i thread veicolo creati.</p><code>thread attivi prima di cleanup = 0</code></article></div>
-        <div class="test-results-summary"><div><span class="mini-label">PROVE ESEGUITE</span><strong>GCC · 4 esecuzioni complete</strong><p>La versione POSIX compila con <code>-Wall -Wextra -Wpedantic -Werror</code>; 20 auto ammesse, 0 errori di esecuzione e tutti i posti ripristinati (35 / 10 / 5).</p></div><div><span class="mini-label">STRESS TEST NEL BROWSER</span><strong>40 veicoli · velocità 4×</strong><p>40 completati, 40 permessi restituiti, coda 0 a fine prova; il tasso medio e il picco sono misurati separatamente. Caso atteso: nessuna categoria scende sotto zero.</p></div></div>
-        <div class="verify-photo"><img src="/images/monitor.webp" alt="Schermata di monitoraggio del parcheggio, usata come metafora della verifica dei contatori e del log." width="1376" height="768" loading="lazy" /><div><span class="section-kicker">CONTROLLO FINALE</span><h3>La concorrenza si testa su molti interleaving.</h3><p>Ripeti le prove con capienze piccole, arrivi ravvicinati, categorie quasi sature e velocità diverse. Un bug di gara può non apparire in una singola esecuzione.</p></div></div>
-        <div class="closing-statement"><span>IN SINTESI</span><p>Il semaforo custodisce <em>quanta capacità resta.</em> Il mutex custodisce <em>la verità dello stato condiviso.</em></p><a href="#inizio" class="text-link">Torna all’inizio ↑</a></div>
-      </section>
-
-      <footer class="site-footer"><div class="footer-brand"><img src="/logo.svg" width="34" height="34" alt="" /><span><strong>Parcheggio concorrente</strong><small>Un laboratorio interattivo di sistemi</small></span></div><p>Codice POSIX testato con GCC · sorgente Win32 commentato · simulazione didattica in JavaScript.</p><a href="#inizio">Inizio pagina ↑</a></footer>
-    </main>
-    <script type="module" src="/src/app.js"></script>
-  </body>
-</html>
+<html lang="it"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f4f7f6" name="theme-color"/>
+<meta content="Panoramica del laboratorio di sistemi concorrenti: parcheggio, thread, semafori, mutex e race condition." name="description"/>
+<link href="/logo.svg" rel="icon" type="image/svg+xml"/>
+<link as="image" fetchpriority="high" href="/images/hero-parking.webp" rel="preload"/>
+<link href="/src/styles.css" rel="stylesheet"/>
+<title>Parcheggio concorrente — laboratorio di sistemi</title>
+</head><body><a class="skip-link" href="#contenuto">Salta al contenuto</a><header class="topbar">
+<a aria-current="page" aria-label="Parcheggio concorrente, inizio" class="brand" href="/">
+<img alt="" height="38" src="/logo.svg" width="38"/>
+<span><strong>Parcheggio</strong><small>LAB DI SISTEMI</small></span>
+</a>
+<nav aria-label="Navigazione principale" class="top-links">
+<a href="/sistema/">Il sistema</a><a href="/race-condition/">Race condition</a><a href="/sincronizzazione/">Sincronizzazione</a><a href="/codice/">Codice C</a><a href="/simulatore/">Simulatore</a><a href="/verifica/">Verifica</a>
+</nav>
+<a class="top-cta" href="/simulatore/">Avvia il laboratorio <span aria-hidden="true">↗</span></a>
+</header><nav aria-label="Indice di navigazione mobile" class="mobile-nav"><a href="/sistema/">Modello</a><a href="/race-condition/">Race</a><a href="/sincronizzazione/">Sincronizzazione</a><a href="/codice/">Codice C</a><a href="/simulatore/">Simulatore</a><a href="/verifica/">Verifica</a></nav><div aria-hidden="true" class="reading-progress"><span id="reading-progress-fill"></span></div><aside aria-label="Indice della pagina" class="reading-rail">
+<div class="rail-label">IN QUESTO LAB</div>
+<a aria-current="page" class="rail-link active" href="/"><i>00</i> Panoramica</a>
+<a class="rail-link" href="/sistema/"><i>01</i> Il modello</a>
+<a class="rail-link" href="/race-condition/"><i>02</i> Race condition</a>
+<a class="rail-link" href="/sincronizzazione/"><i>03</i> Sincronizzazione</a>
+<a class="rail-link" href="/codice/"><i>04</i> Codice C</a>
+<a class="rail-link" href="/simulatore/"><i>05</i> Simulatore</a>
+<a class="rail-link" href="/verifica/"><i>06</i> Verifica</a>
+<div class="rail-progress-copy"><span id="reading-percent">0%</span><span>completato</span></div>
+</aside><main id="contenuto"><section aria-labelledby="hero-title" class="hero section-wrap" id="inizio">
+<div class="hero-copy">
+<div class="eyebrow"><span class="eyebrow-dot"></span> LABORATORIO · SISTEMI CONCORRENTI</div>
+<h1 id="hero-title">Un parcheggio.<br/><em>Molti thread.</em><br/>Un solo stato.</h1>
+<p class="hero-lede">Segui il viaggio dal problema fisico al codice C: scopri come un semaforo limita gli ingressi, come un mutex mantiene coerenti i dati e perché una riga apparentemente semplice può nascondere una race condition.</p>
+<div class="hero-actions"><a class="button button-dark" href="/sistema/">Esplora il progetto <span aria-hidden="true">↓</span></a><a class="text-link" href="/codice/">Vai al codice C <span aria-hidden="true">↗</span></a></div>
+<div class="hero-facts"><div><strong>50</strong><span>stalli, 3 categorie</span></div><div><strong>20</strong><span>veicoli in due flussi</span></div><div><strong>C</strong><span>Win32 e pthread</span></div></div>
+</div>
+<figure class="hero-visual">
+<img alt="Parcheggio multipiano con file di stalli: il contesto fisico dell'esercizio di concorrenza." fetchpriority="high" height="1024" src="/images/hero-parking.webp" width="1024"/>
+<figcaption><span class="caption-index">FIG. 01</span> Una capacità finita, più ingressi indipendenti.</figcaption>
+<div class="hero-sticker"><span class="sticker-pulse"></span><span><b>SIMULAZIONE LIVE</b><small>il flusso è sotto il tuo controllo</small></span></div>
+</figure>
+<div aria-hidden="true" class="hero-scroll"><span></span> SCORRI PER ESPLORARE</div>
+</section><section aria-label="Obiettivo del laboratorio" class="intro-strip">
+<div class="section-wrap intro-inner"><span class="section-kicker">IL PROBLEMA IN UNA FRASE</span><p>Far entrare ogni auto ammessa <strong>una sola volta</strong>, senza superare la capienza, anche quando gli arrivi si sovrappongono.</p><span aria-hidden="true" class="intro-mark">01—06</span></div>
+</section><footer class="site-footer"><div class="footer-brand"><img alt="" height="34" src="/logo.svg" width="34"/><span><strong>Parcheggio concorrente</strong><small>Un laboratorio interattivo di sistemi</small></span></div><p>Codice POSIX testato con GCC · sorgente Win32 commentato · simulazione didattica in JavaScript.</p><a href="/">Inizio pagina ↑</a></footer></main><script src="/src/app.js" type="module"></script></body></html>

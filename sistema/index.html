@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f4f7f6" name="theme-color"/>
+<meta content="Il modello del parcheggio concorrente: veicoli come thread, categorie di stalli e invarianti di capacità." name="description"/>
+<link href="/logo.svg" rel="icon" type="image/svg+xml"/>
+
+<link href="/src/styles.css" rel="stylesheet"/>
+<title>Il sistema | Parcheggio concorrente</title>
+</head><body><a class="skip-link" href="#contenuto">Salta al contenuto</a><header class="topbar">
+<a aria-label="Parcheggio concorrente, inizio" class="brand" href="/">
+<img alt="" height="38" src="/logo.svg" width="38"/>
+<span><strong>Parcheggio</strong><small>LAB DI SISTEMI</small></span>
+</a>
+<nav aria-label="Navigazione principale" class="top-links">
+<a aria-current="page" href="/sistema/">Il sistema</a><a href="/race-condition/">Race condition</a><a href="/sincronizzazione/">Sincronizzazione</a><a href="/codice/">Codice C</a><a href="/simulatore/">Simulatore</a><a href="/verifica/">Verifica</a>
+</nav>
+<a class="top-cta" href="/simulatore/">Avvia il laboratorio <span aria-hidden="true">↗</span></a>
+</header><nav aria-label="Indice di navigazione mobile" class="mobile-nav"><a aria-current="page" href="/sistema/">Modello</a><a href="/race-condition/">Race</a><a href="/sincronizzazione/">Sincronizzazione</a><a href="/codice/">Codice C</a><a href="/simulatore/">Simulatore</a><a href="/verifica/">Verifica</a></nav><div aria-hidden="true" class="reading-progress"><span id="reading-progress-fill"></span></div><aside aria-label="Indice della pagina" class="reading-rail">
+<div class="rail-label">IN QUESTO LAB</div>
+<a class="rail-link" href="/"><i>00</i> Panoramica</a>
+<a aria-current="page" class="rail-link active" href="/sistema/"><i>01</i> Il modello</a>
+<a class="rail-link" href="/race-condition/"><i>02</i> Race condition</a>
+<a class="rail-link" href="/sincronizzazione/"><i>03</i> Sincronizzazione</a>
+<a class="rail-link" href="/codice/"><i>04</i> Codice C</a>
+<a class="rail-link" href="/simulatore/"><i>05</i> Simulatore</a>
+<a class="rail-link" href="/verifica/"><i>06</i> Verifica</a>
+<div class="rail-progress-copy"><span id="reading-percent">0%</span><span>completato</span></div>
+</aside><main id="contenuto"><section aria-labelledby="system-title" class="content-section section-wrap" id="sistema">
+<header class="section-heading">
+<div><div class="section-kicker">01 / MODELLO DEL SISTEMA</div><h2 id="system-title">Tradurre il parcheggio<br/><em>in risorse e regole.</em></h2></div>
+<p>Il parcheggio è un laboratorio efficace perché rende visibili i due ingredienti della concorrenza: attività indipendenti che procedono nello stesso intervallo e risorse condivise ma limitate.</p>
+</header>
+<div class="system-grid">
+<article class="system-story"><div class="story-number">A / GLI ATTORI</div><h3>Un veicolo, un thread.</h3><p>Ogni auto è un’attività indipendente: arriva quando vuole, può mettersi in coda, occupa uno stallo per un tempo variabile e infine esce. Lo scheduler decide l’ordine d’esecuzione; il programma non può prevederlo.</p><p>Due flussi di ingresso generano auto in parallelo. Il loro lavoro si intreccia con quello dei thread dei veicoli e con le uscite di chi libera uno stallo.</p><div aria-label="Due flussi indipendenti alimentano thread di veicoli che condividono il parcheggio" class="flow-diagram"><div class="flow-source">INGRESSO A<small>ogni 300 ms</small></div><div class="flow-source">INGRESSO B<small>ogni 400 ms</small></div><div aria-hidden="true" class="flow-arrows">↘　↗</div><div class="flow-gate">THREAD<br/>AUTO <b>× 20</b></div><div aria-hidden="true" class="flow-arrows">→</div><div class="flow-target">PARCHEGGIO<br/><small>stato condiviso</small></div></div></article>
+<figure class="story-image"><img alt="Ingresso e corsia di un parcheggio, metafora dei flussi che competono per gli stalli." height="768" loading="lazy" src="/images/parking-entrance.webp" width="1376"/><figcaption><span>FIG. 02</span> Due flussi possono arrivare quasi contemporaneamente.</figcaption></figure>
+</div>
+<div class="capacity-block">
+<div class="capacity-intro"><div class="story-number">B / LE RISORSE</div><h3>La capienza è per categoria.</h3><p>Il semaforo non regola solo il totale: ogni veicolo consuma un permesso della propria categoria. Nel modello dell’allegato, la moto condivide gli stalli standard.</p><div class="equation">35 + 10 + 5 <span>= 50</span></div></div>
+<div class="capacity-list">
+<div class="capacity-row"><div class="capacity-label"><span class="category-mark standard"></span><div><strong>Standard</strong><small>auto standard + moto</small></div></div><div class="capacity-bar"><span style="--fill:70%"></span></div><b class="capacity-value">35</b></div>
+<div class="capacity-row"><div class="capacity-label"><span class="category-mark vip"></span><div><strong>VIP</strong><small>accesso riservato</small></div></div><div class="capacity-bar"><span style="--fill:20%"></span></div><b class="capacity-value">10</b></div>
+<div class="capacity-row"><div class="capacity-label"><span class="category-mark accessible"></span><div><strong>Disabili</strong><small>categoria dedicata</small></div></div><div class="capacity-bar"><span style="--fill:10%"></span></div><b class="capacity-value">05</b></div>
+</div>
+</div>
+<div class="invariant-band"><span class="invariant-label">INVARIANTE</span><code>0 ≤ occupati ≤ 50</code><span aria-hidden="true" class="invariant-sep">·</span><code>liberi = 50 − occupati</code><p>Ogni permesso acquisito deve essere restituito una sola volta.</p></div>
+<div class="concept-columns"><article><span class="mini-label">CONCORRENZA</span><p>Più attività avanzano nello stesso intervallo temporale, con un ordine d’esecuzione variabile.</p></article><article><span class="mini-label">PARALLELISMO</span><p>Attività eseguite nello stesso istante su più core; non è necessario perché esista una race condition.</p></article><article><span class="mini-label">STATO CONDIVISO</span><p>Contatori, mappa degli stalli, coda e pannello: dati osservati o modificati da più thread.</p></article></div>
+</section><footer class="site-footer"><div class="footer-brand"><img alt="" height="34" src="/logo.svg" width="34"/><span><strong>Parcheggio concorrente</strong><small>Un laboratorio interattivo di sistemi</small></span></div><p>Codice POSIX testato con GCC · sorgente Win32 commentato · simulazione didattica in JavaScript.</p><a href="/">Inizio pagina ↑</a></footer></main><script src="/src/app.js" type="module"></script></body></html>

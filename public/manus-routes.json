@@ -1,1 +1,32 @@
-{"routes":[{"path":"/","title":"Parcheggio concorrente — laboratorio di sistemi"}]}
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "Parcheggio concorrente — laboratorio di sistemi"
+    },
+    {
+      "path": "/sistema/",
+      "title": "Il sistema | Parcheggio concorrente"
+    },
+    {
+      "path": "/race-condition/",
+      "title": "Race condition | Parcheggio concorrente"
+    },
+    {
+      "path": "/sincronizzazione/",
+      "title": "Sincronizzazione | Parcheggio concorrente"
+    },
+    {
+      "path": "/codice/",
+      "title": "Codice C | Parcheggio concorrente"
+    },
+    {
+      "path": "/simulatore/",
+      "title": "Simulatore | Parcheggio concorrente"
+    },
+    {
+      "path": "/verifica/",
+      "title": "Verifica | Parcheggio concorrente"
+    }
+  ]
+}
