@@ -27,6 +27,10 @@
     {
       "path": "/verifica/",
       "title": "Verifica | Parcheggio concorrente"
+    },
+    {
+      "path": "/educazione-civica/",
+      "title": "Educazione civica | Parcheggio concorrente"
     }
   ]
 }

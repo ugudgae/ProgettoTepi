@@ -11,6 +11,7 @@ export default defineConfig({
         sincronizzazione: resolve(process.cwd(), 'sincronizzazione/index.html'),
         codice: resolve(process.cwd(), 'codice/index.html'),
         simulatore: resolve(process.cwd(), 'simulatore/index.html'),
+        educazioneCivica: resolve(process.cwd(), 'educazione-civica/index.html'),
         verifica: resolve(process.cwd(), 'verifica/index.html'),
       },
     },

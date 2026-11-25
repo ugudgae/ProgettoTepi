@@ -5,7 +5,6 @@
 <meta content="#f4f7f6" name="theme-color"/>
 <meta content="Consulta e scarica le versioni Win32 e POSIX pthread del programma C di parcheggio concorrente." name="description"/>
 <link href="/logo.svg" rel="icon" type="image/svg+xml"/>
-
 <link href="/src/styles.css" rel="stylesheet"/>
 <title>Codice C | Parcheggio concorrente</title>
 </head><body><a class="skip-link" href="#contenuto">Salta al contenuto</a><header class="topbar">
@@ -15,9 +14,9 @@
 </a>
 <nav aria-label="Navigazione principale" class="top-links">
 <a href="/sistema/">Il sistema</a><a href="/race-condition/">Race condition</a><a href="/sincronizzazione/">Sincronizzazione</a><a aria-current="page" href="/codice/">Codice C</a><a href="/simulatore/">Simulatore</a><a href="/verifica/">Verifica</a>
-</nav>
+<a href="/educazione-civica/">Educazione civica</a></nav>
 <a class="top-cta" href="/simulatore/">Avvia il laboratorio <span aria-hidden="true">↗</span></a>
-</header><nav aria-label="Indice di navigazione mobile" class="mobile-nav"><a href="/sistema/">Modello</a><a href="/race-condition/">Race</a><a href="/sincronizzazione/">Sincronizzazione</a><a aria-current="page" href="/codice/">Codice C</a><a href="/simulatore/">Simulatore</a><a href="/verifica/">Verifica</a></nav><div aria-hidden="true" class="reading-progress"><span id="reading-progress-fill"></span></div><aside aria-label="Indice della pagina" class="reading-rail">
+</header><nav aria-label="Indice di navigazione mobile" class="mobile-nav"><a href="/sistema/">Modello</a><a href="/race-condition/">Race</a><a href="/sincronizzazione/">Sincronizzazione</a><a aria-current="page" href="/codice/">Codice C</a><a href="/simulatore/">Simulatore</a><a href="/verifica/">Verifica</a><a href="/educazione-civica/">Educazione civica</a></nav><div aria-hidden="true" class="reading-progress"><span id="reading-progress-fill"></span></div><aside aria-label="Indice della pagina" class="reading-rail">
 <div class="rail-label">IN QUESTO LAB</div>
 <a class="rail-link" href="/"><i>00</i> Panoramica</a>
 <a class="rail-link" href="/sistema/"><i>01</i> Il modello</a>
@@ -27,7 +26,7 @@
 <a class="rail-link" href="/simulatore/"><i>05</i> Simulatore</a>
 <a class="rail-link" href="/verifica/"><i>06</i> Verifica</a>
 <div class="rail-progress-copy"><span id="reading-percent">0%</span><span>completato</span></div>
-</aside><main id="contenuto"><section aria-labelledby="code-title" class="code-section" id="codice">
+<a class="rail-link" href="/educazione-civica/"><i>07</i> Educazione civica</a></aside><main id="contenuto"><section aria-labelledby="code-title" class="code-section" id="codice">
 <div class="section-wrap"><header class="section-heading code-heading"><div><div class="section-kicker">04 / IL PROGRAMMA</div><h2 id="code-title">Stessa logica.<br/><em>Due ambienti C.</em></h2></div><p>Il programma mostra la stessa logica di sincronizzazione in due ambienti: API Win32 e POSIX con pthread, compilabile con GCC. Puoi consultare, copiare o scaricare entrambi i sorgenti commentati.</p></header>
 <div class="code-workbench"><div class="code-toolbar"><div aria-label="Versione del programma C" class="code-tabs" role="tablist"><button aria-controls="code-panel" aria-selected="true" class="code-tab active" data-code="win32" id="tab-win32" role="tab" tabindex="0">Windows · Win32</button><button aria-controls="code-panel" aria-selected="false" class="code-tab" data-code="pthread" id="tab-pthread" role="tab" tabindex="-1">Linux/macOS · pthread</button></div><div class="code-actions"><span class="code-status"><i></i> sorgente completo</span><button class="small-action" id="copy-code" type="button"><span aria-hidden="true">⧉</span> Copia</button><a class="small-action download-action" download="" href="/code/parcheggio_win32.c" id="download-code">Scarica .c</a></div></div>
 <div class="code-caption" id="code-caption"><div><strong>API Win32</strong><span>Esempio completo in C per Windows, con commenti su sincronizzazione, thread e statistiche.</span></div><code>cl /std:c11 /W4 /O2 parcheggio_win32.c</code></div>

@@ -27,3 +27,8 @@
 ## Navigazione multi-pagina
 - [x] I link del menu superiore e del menu mobile navigano tra pagine interne distinte, non tra ancore nella stessa pagina, e restano nella stessa scheda del browser.
 - [x] Le pagine distinte conservano contenuti, immagini e interazioni originali: modello, race condition, sincronizzazione, codice C, simulatore e verifica.
+
+## Educazione civica: giustizia sociale ed etica dell’IA
+- [x] Aggiungere una pagina distinta raggiungibile dal menu superiore e mobile, dedicata all’educazione civica con particolare attenzione a giustizia sociale ed etica dell’intelligenza artificiale.
+- [x] Collegare i temi civici al parcheggio concorrente, distinguendo la correttezza tecnica della sincronizzazione dall’equità delle regole e della distribuzione di risorse limitate.
+- [x] Includere principi di trasparenza, privacy, responsabilità, supervisione umana e possibilità di contestazione, con domande per una riflessione didattica; chiarire che il simulatore attuale è deterministico e non usa IA.

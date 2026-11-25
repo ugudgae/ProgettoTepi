@@ -5,7 +5,6 @@
 <meta content="#f4f7f6" name="theme-color"/>
 <meta content="Come semaforo e mutex coordinano capacità e stato condiviso nel parcheggio concorrente." name="description"/>
 <link href="/logo.svg" rel="icon" type="image/svg+xml"/>
-
 <link href="/src/styles.css" rel="stylesheet"/>
 <title>Sincronizzazione | Parcheggio concorrente</title>
 </head><body><a class="skip-link" href="#contenuto">Salta al contenuto</a><header class="topbar">
@@ -15,9 +14,9 @@
 </a>
 <nav aria-label="Navigazione principale" class="top-links">
 <a href="/sistema/">Il sistema</a><a href="/race-condition/">Race condition</a><a aria-current="page" href="/sincronizzazione/">Sincronizzazione</a><a href="/codice/">Codice C</a><a href="/simulatore/">Simulatore</a><a href="/verifica/">Verifica</a>
-</nav>
+<a href="/educazione-civica/">Educazione civica</a></nav>
 <a class="top-cta" href="/simulatore/">Avvia il laboratorio <span aria-hidden="true">↗</span></a>
-</header><nav aria-label="Indice di navigazione mobile" class="mobile-nav"><a href="/sistema/">Modello</a><a href="/race-condition/">Race</a><a aria-current="page" href="/sincronizzazione/">Sincronizzazione</a><a href="/codice/">Codice C</a><a href="/simulatore/">Simulatore</a><a href="/verifica/">Verifica</a></nav><div aria-hidden="true" class="reading-progress"><span id="reading-progress-fill"></span></div><aside aria-label="Indice della pagina" class="reading-rail">
+</header><nav aria-label="Indice di navigazione mobile" class="mobile-nav"><a href="/sistema/">Modello</a><a href="/race-condition/">Race</a><a aria-current="page" href="/sincronizzazione/">Sincronizzazione</a><a href="/codice/">Codice C</a><a href="/simulatore/">Simulatore</a><a href="/verifica/">Verifica</a><a href="/educazione-civica/">Educazione civica</a></nav><div aria-hidden="true" class="reading-progress"><span id="reading-progress-fill"></span></div><aside aria-label="Indice della pagina" class="reading-rail">
 <div class="rail-label">IN QUESTO LAB</div>
 <a class="rail-link" href="/"><i>00</i> Panoramica</a>
 <a class="rail-link" href="/sistema/"><i>01</i> Il modello</a>
@@ -27,7 +26,7 @@
 <a class="rail-link" href="/simulatore/"><i>05</i> Simulatore</a>
 <a class="rail-link" href="/verifica/"><i>06</i> Verifica</a>
 <div class="rail-progress-copy"><span id="reading-percent">0%</span><span>completato</span></div>
-</aside><main id="contenuto"><section aria-labelledby="sync-title" class="content-section section-wrap" id="sincronizzazione">
+<a class="rail-link" href="/educazione-civica/"><i>07</i> Educazione civica</a></aside><main id="contenuto"><section aria-labelledby="sync-title" class="content-section section-wrap" id="sincronizzazione">
 <header class="section-heading"><div><div class="section-kicker">03 / SINCRONIZZAZIONE</div><h2 id="sync-title">Il semaforo conta.<br/><em>Il mutex coordina.</em></h2></div><p>Le due primitive risolvono problemi diversi e lavorano insieme. Il semaforo riserva capacità per categoria; il mutex serializza le brevi operazioni che mantengono coerenti i dati visibili.</p></header>
 <div class="sync-grid">
 <article class="sync-card sync-semaphore"><div class="sync-card-header"><span class="primitive-index">PRIMITIVA 01</span><span aria-hidden="true" class="primitive-icon">S</span></div><h3>Semaforo contatore</h3><p>Memorizza quanti permessi sono ancora disponibili. `sem_wait` / `WaitForSingleObject` consuma un permesso; se il contatore è zero, il thread si blocca senza girare a vuoto. L’uscita chiama `sem_post` / `ReleaseSemaphore` per restituirlo.</p><div aria-label="Tre permessi del semaforo: due liberi e uno acquisito" class="permit-visual"><span class="permit-dot active">✓</span><span class="permit-dot active">✓</span><span class="permit-dot used">A</span><span class="permit-caption">permessi → posti disponibili</span></div><div class="primitive-foot"><code>sem_wait(&amp;posti)</code><code>sem_post(&amp;posti)</code></div></article>

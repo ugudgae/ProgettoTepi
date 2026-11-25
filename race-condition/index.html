@@ -5,7 +5,6 @@
 <meta content="#f4f7f6" name="theme-color"/>
 <meta content="Un esempio interattivo di race condition: due thread competono per lo stesso stallo." name="description"/>
 <link href="/logo.svg" rel="icon" type="image/svg+xml"/>
-
 <link href="/src/styles.css" rel="stylesheet"/>
 <title>Race condition | Parcheggio concorrente</title>
 </head><body><a class="skip-link" href="#contenuto">Salta al contenuto</a><header class="topbar">
@@ -15,9 +14,9 @@
 </a>
 <nav aria-label="Navigazione principale" class="top-links">
 <a href="/sistema/">Il sistema</a><a aria-current="page" href="/race-condition/">Race condition</a><a href="/sincronizzazione/">Sincronizzazione</a><a href="/codice/">Codice C</a><a href="/simulatore/">Simulatore</a><a href="/verifica/">Verifica</a>
-</nav>
+<a href="/educazione-civica/">Educazione civica</a></nav>
 <a class="top-cta" href="/simulatore/">Avvia il laboratorio <span aria-hidden="true">↗</span></a>
-</header><nav aria-label="Indice di navigazione mobile" class="mobile-nav"><a href="/sistema/">Modello</a><a aria-current="page" href="/race-condition/">Race</a><a href="/sincronizzazione/">Sincronizzazione</a><a href="/codice/">Codice C</a><a href="/simulatore/">Simulatore</a><a href="/verifica/">Verifica</a></nav><div aria-hidden="true" class="reading-progress"><span id="reading-progress-fill"></span></div><aside aria-label="Indice della pagina" class="reading-rail">
+</header><nav aria-label="Indice di navigazione mobile" class="mobile-nav"><a href="/sistema/">Modello</a><a aria-current="page" href="/race-condition/">Race</a><a href="/sincronizzazione/">Sincronizzazione</a><a href="/codice/">Codice C</a><a href="/simulatore/">Simulatore</a><a href="/verifica/">Verifica</a><a href="/educazione-civica/">Educazione civica</a></nav><div aria-hidden="true" class="reading-progress"><span id="reading-progress-fill"></span></div><aside aria-label="Indice della pagina" class="reading-rail">
 <div class="rail-label">IN QUESTO LAB</div>
 <a class="rail-link" href="/"><i>00</i> Panoramica</a>
 <a class="rail-link" href="/sistema/"><i>01</i> Il modello</a>
@@ -27,7 +26,7 @@
 <a class="rail-link" href="/simulatore/"><i>05</i> Simulatore</a>
 <a class="rail-link" href="/verifica/"><i>06</i> Verifica</a>
 <div class="rail-progress-copy"><span id="reading-percent">0%</span><span>completato</span></div>
-</aside><main id="contenuto"><section aria-labelledby="race-title" class="race-section" id="race">
+<a class="rail-link" href="/educazione-civica/"><i>07</i> Educazione civica</a></aside><main id="contenuto"><section aria-labelledby="race-title" class="race-section" id="race">
 <div class="section-wrap">
 <header class="section-heading race-heading"><div><div class="section-kicker">02 / ANATOMIA DEL BUG</div><h2 id="race-title">La race condition:<br/><em>un controllo, due vincitori.</em></h2></div><p>Con un solo posto rimasto, le operazioni “leggi”, “controlla” e “decrementa” non sono atomiche. Se due thread si alternano nel momento sbagliato, entrambi credono di aver vinto.</p></header>
 <div class="race-stage"><div class="race-code-card"><div class="card-topline"><span>VERSIONE INGENUA · SENZA LOCK</span><span class="code-language">C · PSEUDOCODICE</span></div><pre><code>if (posti_liberi &gt; 0) {
