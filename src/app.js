@@ -324,7 +324,7 @@ if (document.getElementById('sim-start')) {
     const occupied = Object.values(sim.free).reduce((sum, free) => sum + free, 0);
     const currentOccupied = totalCapacity - occupied;
     sim.peak = Math.max(sim.peak, currentOccupied);
-    writeLog(`[PARCHEGGIO] Auto-${vehicle.id} entra nello stallo ${slot + 1} (${categoryNames[category]}). Liberi: ${sim.free[category]}.`, 'enter');
+    writeLog(`[PARCHEGGIO] Auto-${vehicle.id} entra nello stallo ${slot + 1} (${categoryNames[category]}). Occupati: ${capacities[category] - sim.free[category]} / ${capacities[category]}.`, 'enter');
     return true;
   }
 
@@ -372,7 +372,7 @@ if (document.getElementById('sim-start')) {
       const grid = document.getElementById(id);
       grid.innerHTML = sim.slots[category].map((vehicle, index) => `<span class="slot${vehicle ? ' filled' : ''}" title="${vehicle ? `Stallo ${index + 1}: auto ${vehicle.id}` : `Stallo ${index + 1}: libero`}" aria-hidden="true"></span>`).join('');
       const count = grid.closest('.live-category').querySelector('.live-count b');
-      count.textContent = sim.free[category];
+      count.textContent = capacities[category] - sim.free[category];
     }
     document.getElementById('queue-count').textContent = sim.queue.length;
     const queue = sim.queue.slice(0, 8).map((vehicle) => `<span class="queue-car">A-${vehicle.id} · ${vehicle.type === 'moto' ? 'moto' : categoryNames[vehicle.category]}</span>`).join('');
