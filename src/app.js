@@ -604,3 +604,59 @@ document.querySelectorAll('img[data-fallback]').forEach((image) => {
     }
   }, { once: true });
 });
+
+
+// Tema globale persistente, disponibile in tutte le pagine che condividono questo modulo.
+function initThemeToggle() {
+  const topbar = document.querySelector('.topbar');
+  if (!topbar || topbar.querySelector('.theme-toggle')) return;
+
+  let theme = 'light';
+  try {
+    theme = window.localStorage.getItem('parking-theme') === 'dark' ? 'dark' : 'light';
+  } catch {
+    // Se lo storage è bloccato, il controllo continua a funzionare solo per la visita corrente.
+  }
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'theme-toggle';
+  toggle.setAttribute('aria-pressed', 'false');
+  toggle.innerHTML = '<span aria-hidden="true" class="theme-toggle-icon"></span>';
+
+  const updateTheme = (nextTheme) => {
+    theme = nextTheme;
+    document.documentElement.dataset.theme = theme;
+    const isDark = theme === 'dark';
+    const label = isDark ? 'Attiva modalità chiara' : 'Attiva modalità scura';
+    toggle.setAttribute('aria-label', label);
+    toggle.setAttribute('title', label);
+    toggle.setAttribute('aria-pressed', String(isDark));
+    toggle.querySelector('.theme-toggle-icon').textContent = isDark ? '☼' : '☾';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#141a17' : '#f4f7f6');
+  };
+
+  const topCta = topbar.querySelector('.top-cta');
+  if (topCta) {
+    const actions = document.createElement('div');
+    actions.className = 'top-actions';
+    topbar.insertBefore(actions, topCta);
+    actions.append(toggle, topCta);
+  } else {
+    topbar.append(toggle);
+  }
+
+  toggle.addEventListener('click', () => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    updateTheme(nextTheme);
+    try {
+      window.localStorage.setItem('parking-theme', nextTheme);
+    } catch {
+      // La preferenza resta applicata finché la pagina è aperta.
+    }
+  });
+
+  updateTheme(theme);
+}
+
+initThemeToggle();

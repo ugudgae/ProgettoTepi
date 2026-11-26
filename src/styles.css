@@ -83,3 +83,34 @@ details code{overflow-wrap:anywhere}
 .live-category[data-category=pink] .slot.filled{background:#c27891}.live-category[data-category=electric] .slot.filled{background:#4f9b87}
 
 .race-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.race-pause{background:#e1ece4;color:#315b3e;border-color:#c6d8ca;padding:10px 13px}.race-pause:hover:not(:disabled){background:#d3e6d8}.race-pause:disabled{cursor:not-allowed}.sim-race-hint{margin:-5px 0 15px;color:#59635f;font-size:10px;line-height:1.6}
+
+
+/* Selettore tema nell’header, condiviso fra tutte le pagine. */
+.top-actions{display:flex;align-items:center;gap:clamp(12px,2vw,24px);flex:none}
+.theme-toggle{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--white);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.theme-toggle:hover{transform:translateY(-1px);background:var(--green-pale);border-color:var(--green)}
+.theme-toggle-icon{display:block;transform:translateY(-1px)}
+:root{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#141a17;--white:#202a25;--ink:#e7eee9;--muted:#aebbb3;--soft:#202b25;--line:#3a4940;--green:#98c9a0;--green-dark:#abd8b2;--green-pale:#293d31;--lime:#c1e4b8;--warm:#332c21;--amber:#e3bd78;--red:#e8847d;--shadow:0 20px 60px rgba(0,0,0,.34)}
+:root[data-theme="dark"] .topbar,:root[data-theme="dark"] .reading-rail,:root[data-theme="dark"] .mobile-nav{background:rgba(20,26,23,.96);border-color:var(--line)}
+:root[data-theme="dark"] .top-links,:root[data-theme="dark"] .rail-link,:root[data-theme="dark"] .rail-link i,:root[data-theme="dark"] .hero-lede,:root[data-theme="dark"] .hero-scroll,:root[data-theme="dark"] .section-heading>p,:root[data-theme="dark"] .system-story>p,:root[data-theme="dark"] .capacity-intro>p,:root[data-theme="dark"] .concept-columns p,:root[data-theme="dark"] .race-control span,:root[data-theme="dark"] .race-code-card p,:root[data-theme="dark"] .timeline-state,:root[data-theme="dark"] .sync-card>p,:root[data-theme="dark"] .theory-details details>div,:root[data-theme="dark"] .code-notes-heading>p,:root[data-theme="dark"] .browser-run-note,:root[data-theme="dark"] .test-card p,:root[data-theme="dark"] .verify-photo p,:root[data-theme="dark"] .site-footer>p,:root[data-theme="dark"] .sim-race-hint,:root[data-theme="dark"] .civic-principles p,:root[data-theme="dark"] .civic-exercise>p,:root[data-theme="dark"] .civic-questions li,:root[data-theme="dark"] .control-help,:root[data-theme="dark"] .range-labels,:root[data-theme="dark"] .sim-hint{color:var(--muted)}
+:root[data-theme="dark"] .topbar,:root[data-theme="dark"] .reading-rail{color:var(--ink)}
+:root[data-theme="dark"] .site-footer,:root[data-theme="dark"] .race-section,:root[data-theme="dark"] .code-section,:root[data-theme="dark"] .capacity-block,:root[data-theme="dark"] .verify-photo,:root[data-theme="dark"] .sim-race-lab{background:var(--soft)}
+:root[data-theme="dark"] .race-code-card,:root[data-theme="dark"] .race-timeline,:root[data-theme="dark"] .sync-card,:root[data-theme="dark"] .test-card,:root[data-theme="dark"] .fix-table-wrap,:root[data-theme="dark"] .explain-detail,:root[data-theme="dark"] .explain-card,:root[data-theme="dark"] .civic-questions li,:root[data-theme="dark"] .sim-controls-panel,:root[data-theme="dark"] .sim-dashboard,:root[data-theme="dark"] .sim-control-field,:root[data-theme="dark"] .sim-race-card{background:var(--white);color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .sim-control-field{border-color:var(--line)}
+:root[data-theme="dark"] .sim-control-field .range-labels,:root[data-theme="dark"] .sim-panel-heading,:root[data-theme="dark"] .dashboard-label,:root[data-theme="dark"] .sim-time{color:var(--muted)}
+:root[data-theme="dark"] .dashboard-bottom,:root[data-theme="dark"] .fix-table th,:root[data-theme="dark"] .race-outcome.safe-outcome,:root[data-theme="dark"] .race-outcome,:root[data-theme="dark"] .callout,:root[data-theme="dark"] .repair-note,:root[data-theme="dark"] .order-panel,:root[data-theme="dark"] .sim-hint{background:#26332c;color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .site-footer> a,:root[data-theme="dark"] .text-link,:root[data-theme="dark"] .top-cta,:root[data-theme="dark"] .rail-progress-copy span:first-child{color:var(--green-dark)}
+:root[data-theme="dark"] .button-ghost{color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .button-green{background:#4d7956;color:#fff}
+:root[data-theme="dark"] .button-green:hover:not(:disabled){background:#608b68}
+:root[data-theme="dark"] .button-dark,:root[data-theme="dark"] .intro-strip,:root[data-theme="dark"] .flow-target,:root[data-theme="dark"] .invariant-band,:root[data-theme="dark"] .segmented-control button.selected,:root[data-theme="dark"] .mutex-gate,:root[data-theme="dark"] .compile-note,:root[data-theme="dark"] .simulator-section,:root[data-theme="dark"] .race-replay{background:#25293a;color:#f0f2f6}
+:root[data-theme="dark"] .danger-row{background:#332725}
+:root[data-theme="dark"] .timeline-row,:root[data-theme="dark"] .concept-columns article,:root[data-theme="dark"] .civic-principles article{border-color:var(--line)}
+:root[data-theme="dark"] .segmented-control,:root[data-theme="dark"] .permit-dot,:root[data-theme="dark"] .mutex-queue span,:root[data-theme="dark"] .primitive-foot code,:root[data-theme="dark"] .race-sim-step,:root[data-theme="dark"] .control-value,:root[data-theme="dark"] .explain-card code{background:#2a392f;color:var(--green-dark);border-color:var(--line)}
+:root[data-theme="dark"] .sim-control-heading .control-label,:root[data-theme="dark"] .sim-panel-heading>div>strong,:root[data-theme="dark"] .dashboard-top strong,:root[data-theme="dark"] .dashboard-label b,:root[data-theme="dark"] .sim-time b{color:var(--ink)}
+:root[data-theme="dark"] .sim-panel-heading,:root[data-theme="dark"] .dashboard-top,:root[data-theme="dark"] .live-category,:root[data-theme="dark"] .dashboard-bottom{border-color:var(--line)}
+:root[data-theme="dark"] .live-count,:root[data-theme="dark"] .empty-queue,:root[data-theme="dark"] .sim-race-result,:root[data-theme="dark"] .sim-race-label b{color:var(--muted)}
+:root[data-theme="dark"] .top-links a[aria-current="page"]{text-decoration-color:var(--green-dark)}
+@media(max-width:650px){.topbar .top-actions{grid-column:2;grid-row:1;gap:8px}.topbar .top-cta{font-size:10px;padding:8px 0}.topbar .theme-toggle{width:36px;height:36px;font-size:18px}}
+@media(max-width:360px){.topbar .top-actions{gap:5px}.topbar .top-cta{font-size:9px}.topbar .theme-toggle{width:34px;height:34px}}

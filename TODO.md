@@ -33,3 +33,7 @@
 - [x] Aggiungere una pagina distinta raggiungibile dal menu superiore e mobile, dedicata all’educazione civica con particolare attenzione a giustizia sociale ed etica dell’intelligenza artificiale.
 - [x] Collegare i temi civici al parcheggio concorrente, distinguendo la correttezza tecnica della sincronizzazione dall’equità delle regole e della distribuzione di risorse limitate.
 - [x] Includere principi di trasparenza, privacy, responsabilità, supervisione umana e possibilità di contestazione, con domande per una riflessione didattica; chiarire che il simulatore attuale è deterministico e non usa IA.
+
+
+## Tema e contrasto
+- [x] Aggiungere un pulsante accessibile per alternare la modalità chiara e scura, applicando la scelta a tutte le pagine e conservandola tra le visite.
