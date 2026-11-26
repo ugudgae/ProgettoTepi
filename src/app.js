@@ -660,3 +660,66 @@ function initThemeToggle() {
 }
 
 initThemeToggle();
+
+
+// Percorso didattico condiviso: rende esplicita la tappa successiva in tutte le pagine.
+const learningJourney = [
+  { path: '/', label: 'Panoramica', nextPath: '/sistema/', nextLabel: 'Il modello', title: 'Inizia dal modello del sistema.', description: 'Segui le otto tappe: dal parcheggio e dai thread fino alla verifica e alle conseguenze civiche delle regole.', action: 'Vai al modello' },
+  { path: '/sistema/', label: 'Il modello', nextPath: '/race-condition/', nextLabel: 'Race condition', title: 'Scopri cosa può andare storto senza protezioni.', description: 'Osserva come due ingressi possono leggere lo stesso stato e ammettere più auto del consentito.', action: 'Vai a Race condition' },
+  { path: '/race-condition/', label: 'Race condition', nextPath: '/sincronizzazione/', nextLabel: 'Sincronizzazione', title: 'Metti il lavoro in sicurezza.', description: 'Passa dal problema alle tecniche che coordinano i thread: semafori e mutex.', action: 'Vai a Sincronizzazione' },
+  { path: '/sincronizzazione/', label: 'Sincronizzazione', nextPath: '/codice/', nextLabel: 'Codice C', title: 'Ritrova le primitive nel codice.', description: 'Confronta le versioni Win32 e pthread e leggi le istruzioni che proteggono lo stato condiviso.', action: 'Apri il Codice C' },
+  { path: '/codice/', label: 'Codice C', nextPath: '/simulatore/', nextLabel: 'Simulatore', title: 'Osserva la concorrenza in movimento.', description: 'Avvia i due flussi, modifica i parametri e segui attese, stalli e permessi restituiti.', action: 'Apri il simulatore' },
+  { path: '/simulatore/', label: 'Simulatore', nextPath: '/verifica/', nextLabel: 'Verifica', title: 'Controlla gli invarianti, non solo il risultato.', description: 'Verifica capienza, pulizia dei thread e restituzione dei permessi anche sotto stress.', action: 'Vai alla verifica' },
+  { path: '/verifica/', label: 'Verifica', nextPath: '/educazione-civica/', nextLabel: 'Educazione civica', title: 'Una regola corretta è anche equa?', description: 'Concludi il percorso discutendo accesso alle risorse, giustizia sociale ed etica dell’intelligenza artificiale.', action: 'Vai a Educazione civica' },
+  { path: '/educazione-civica/', label: 'Educazione civica', nextPath: '/', nextLabel: 'Panoramica', title: 'Percorso completato: rivedi la mappa o ricomincia.', description: 'Hai attraversato otto tappe, dalla correttezza del codice alle conseguenze civiche delle regole.', action: 'Torna alla panoramica', complete: true },
+];
+
+function initLearningJourney() {
+  const stepIndex = learningJourney.findIndex((step) => step.path === currentRoute);
+  if (stepIndex < 0) return;
+
+  const railLabel = document.querySelector('.rail-label');
+  if (railLabel) railLabel.textContent = 'PERCORSO · 8 TAPPE';
+  const rail = document.querySelector('.reading-rail');
+  if (rail) rail.setAttribute('aria-label', 'Percorso didattico, otto tappe');
+  const progressCaption = document.querySelector('.rail-progress-copy span:last-child');
+  if (progressCaption) progressCaption.textContent = 'pagina letta';
+
+  const mobileNav = document.querySelector('.mobile-nav');
+  if (mobileNav) {
+    const hasOverview = [...mobileNav.querySelectorAll('a')].some((link) => normalizeRoute(new URL(link.href, window.location.href).pathname) === '/');
+    if (!hasOverview) {
+      const overview = document.createElement('a');
+      overview.href = '/';
+      overview.textContent = 'Panoramica';
+      mobileNav.prepend(overview);
+    }
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      const linkRoute = normalizeRoute(new URL(link.href, window.location.href).pathname);
+      const index = learningJourney.findIndex((step) => step.path === linkRoute);
+      if (index >= 0) {
+        link.dataset.step = String(index).padStart(2, '0');
+        link.setAttribute('aria-label', `Tappa ${String(index).padStart(2, '0')}: ${learningJourney[index].label}`);
+      }
+      if (linkRoute === currentRoute) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  const current = learningJourney[stepIndex];
+  const isComplete = Boolean(current.complete);
+  const nextIndex = isComplete ? 0 : stepIndex + 1;
+  const kicker = isComplete
+    ? 'PERCORSO COMPLETATO'
+    : `PROSSIMA TAPPA · ${String(nextIndex).padStart(2, '0')} / ${learningJourney[nextIndex].label.toUpperCase()}`;
+  const footer = document.querySelector('.site-footer');
+  if (!footer) return;
+
+  const panel = document.createElement('section');
+  panel.className = 'learning-next section-wrap';
+  panel.setAttribute('aria-labelledby', 'learning-next-title');
+  panel.innerHTML = `<div class="learning-next-copy"><span class="learning-next-kicker">${kicker}</span><h2 id="learning-next-title">${current.title}</h2><p>${current.description}</p></div><a class="learning-next-link" href="${current.nextPath}">${current.action}<span aria-hidden="true">→</span></a>`;
+  footer.before(panel);
+}
+
+initLearningJourney();

@@ -37,3 +37,10 @@
 
 ## Tema e contrasto
 - [x] Aggiungere un pulsante accessibile per alternare la modalità chiara e scura, applicando la scelta a tutte le pagine e conservandola tra le visite.
+
+
+## Miglioramenti della revisione visuale
+- [x] Distinguere sulla home i valori del sorgente C (20 veicoli, 3 categorie) dai valori iniziali della simulazione browser (40 veicoli, 5 categorie), mantenendo esplicita la capienza totale di 50 stalli.
+- [x] Correggere in tema scuro i testi a contrasto insufficiente nel simulatore, nel confronto guidato e nel link “Salta al contenuto”, puntando ad almeno 4,5:1 per il testo normale.
+- [x] Rendere il menu mobile una barra orizzontale scorrevole su una riga, posizionarla sotto l’header sticky da 104 px e mantenere target interattivi di almeno 44 px.
+- [x] Rendere esplicito il percorso didattico 00–07, mostrare nel menu mobile la numerazione delle tappe e fornire su ogni pagina un link contestuale alla tappa successiva o alla panoramica finale.
