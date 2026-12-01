@@ -46,3 +46,8 @@
 - [x] Correggere in tema scuro i testi a contrasto insufficiente nel simulatore, nel confronto guidato e nel link “Salta al contenuto”, puntando ad almeno 4,5:1 per il testo normale.
 - [x] Rendere il menu mobile una barra orizzontale scorrevole su una riga, posizionarla sotto l’header sticky da 104 px e mantenere target interattivi di almeno 44 px.
 - [x] Rendere esplicito il percorso didattico 00–07, mostrare nel menu mobile la numerazione delle tappe e fornire su ogni pagina un link contestuale alla tappa successiva o alla panoramica finale.
+
+## Archivio Prompt AI
+- [x] Aggiungere una pagina “Prompt AI” raggiungibile dai menu principale e mobile, distinta dalle otto tappe del percorso didattico.
+- [x] Riportare per primi i dodici prompt elencati dall’utente, nello stesso ordine e senza correggere refusi o rimuovere ripetizioni; seguire i prompt disponibili di questa conversazione in ordine cronologico, includendo anche la richiesta di creare la pagina Prompt AI e il successivo messaggio che chiede di archiviarlo.
+- [x] Mantenere la CTA “Vai alla simulazione” e aggiornare routing, manifest delle pagine e documentazione dei criteri del progetto.

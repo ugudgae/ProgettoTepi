@@ -148,3 +148,16 @@ details code{overflow-wrap:anywhere}
 
 /* Mantieni target touch WCAG anche nella barra di navigazione tablet. */
 @media (min-width:651px) and (max-width:1150px){.mobile-nav a{min-height:44px}}
+
+/* Archivio dei prompt: schede leggibili, ordinate e reattive. */
+.prompt-page{padding-top:78px;padding-bottom:96px}
+.prompt-archive-head{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:34px 0 45px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.prompt-archive-head h3{font-family:var(--display);font-size:clamp(22px,3vw,34px);letter-spacing:-.04em;margin:7px 0 0}
+.prompt-archive-head>p{display:flex;align-items:baseline;gap:11px;margin:0;color:var(--muted);font-size:11px}
+.prompt-archive-head>p strong{font-family:var(--display);font-size:36px;line-height:1;color:var(--green)}
+.prompt-group{margin-top:42px}
+.prompt-group>h3{font-family:var(--display);font-size:20px;letter-spacing:-.03em;margin:0 0 18px}
+.prompt-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;margin:0}
+.prompt-list li{position:relative;min-width:0;padding:18px 20px 18px 58px;border:1px solid var(--line);background:var(--white);color:var(--ink);font-size:12px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
+.prompt-list li::before{content:counter(list-item,decimal-leading-zero);position:absolute;left:19px;top:18px;color:var(--green-dark);font-family:var(--mono);font-size:10px;letter-spacing:.06em}
+@media(max-width:650px){.prompt-page{padding-top:70px;padding-bottom:72px}.prompt-archive-head{align-items:flex-start;flex-direction:column;gap:13px;margin:26px 0 36px;padding:18px 0}.prompt-archive-head h3{font-size:25px}.prompt-list{grid-template-columns:1fr}.prompt-list li{font-size:12px;padding:16px 16px 16px 52px}.prompt-list li::before{left:16px;top:16px}.prompt-group{margin-top:34px}}

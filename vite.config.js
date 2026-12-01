@@ -13,6 +13,7 @@ export default defineConfig({
         simulatore: resolve(process.cwd(), 'simulatore/index.html'),
         educazioneCivica: resolve(process.cwd(), 'educazione-civica/index.html'),
         verifica: resolve(process.cwd(), 'verifica/index.html'),
+        promptAi: resolve(process.cwd(), 'prompt-ai/index.html'),
       },
     },
   },

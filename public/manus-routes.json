@@ -31,6 +31,10 @@
     {
       "path": "/educazione-civica/",
       "title": "Educazione civica | Parcheggio concorrente"
+    },
+    {
+      "path": "/prompt-ai/",
+      "title": "Prompt AI | Parcheggio concorrente"
     }
   ]
 }
