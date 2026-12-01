@@ -28,6 +28,7 @@
 ## Navigazione multi-pagina
 - [x] Usare la CTA superiore “Vai alla simulazione”, collegata alla pagina `/simulatore/`, senza suggerire che il click avvii automaticamente la prova.
 - [x] I link del menu superiore e del menu mobile navigano tra pagine interne distinte, non tra ancore nella stessa pagina, e restano nella stessa scheda del browser.
+- [x] Evitare la voce duplicata “Simulatore” nei menu principale e mobile; mantenere l’accesso chiaro tramite la CTA “Vai alla simulazione” e conservare i collegamenti didattici contestuali e l’indice laterale.
 - [x] Le pagine distinte conservano contenuti, immagini e interazioni originali: modello, race condition, sincronizzazione, codice C, simulatore e verifica.
 
 ## Educazione civica: giustizia sociale ed etica dell’IA
