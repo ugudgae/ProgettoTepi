@@ -1,12 +1,13 @@
 const sourcePaths = {
   win32: '/code/parcheggio_win32.c',
   pthread: '/code/parcheggio_pthread.c',
+  win32VsExpress2012: '/code/parcheggio_win32_vsexpress2012.c',
 };
 
 const sourceLabels = {
   win32: {
-    title: 'API Win32',
-    description: 'Il sorgente originale era specifico per Windows; cast, stringhe e gestione dei thread sono stati corretti.',
+    title: 'API Win32 · toolset moderno',
+    description: 'Versione Win32 per compilatori Visual C++ recenti; usa C11 e /std:c11, opzioni non disponibili in Visual Studio Express 2012.',
     command: 'cl /std:c11 /W4 /O2 parcheggio_win32.c',
     download: '/code/parcheggio_win32.c',
     file: 'parcheggio_win32.c',
@@ -19,6 +20,14 @@ const sourceLabels = {
     download: '/code/parcheggio_pthread.c',
     file: 'parcheggio_pthread.c',
     tab: 'tab-pthread',
+  },
+  win32VsExpress2012: {
+    title: 'Win32 · Visual Studio Express 2012',
+    description: 'Variante per MSVC 2012: sintassi C ANSI C89 e API Win32 compatibili; non richiede /std:c11.',
+    command: 'cl /TC /W4 /O2 parcheggio_win32_vsexpress2012.c',
+    download: '/code/parcheggio_win32_vsexpress2012.c',
+    file: 'parcheggio_win32_vsexpress2012.c',
+    tab: 'tab-win32-vs2012',
   },
 };
 
@@ -48,7 +57,7 @@ const explanations = {
   },
   stats: {
     title: 'difftime, clock monotono e percentuale di occupazione',
-    body: 'Nel listato originale difftime(time(NULL), inizio) sottrae due time_t e restituisce secondi, ma l’orologio civile ha risoluzione grossolana e può essere corretto. Le versioni corrette misurano gli intervalli con GetTickCount64 su Windows e CLOCK_MONOTONIC su POSIX. Il tasso medio è stalli-secondi occupati / (50 × durata) × 100; il picco (massimo_occupati / 50 × 100) è una misura distinta, non il tasso medio.',
+    body: 'Nel listato originale difftime(time(NULL), inizio) sottrae due time_t e restituisce secondi, ma l’orologio civile ha risoluzione grossolana e può essere corretto. La versione Win32 per Visual Studio Express 2012 usa GetTickCount e differenze DWORD per intervalli brevi; la versione Win32 moderna usa GetTickCount64, mentre POSIX usa CLOCK_MONOTONIC. Il tasso medio è stalli-secondi occupati / (50 × durata) × 100; il picco (massimo_occupati / 50 × 100) è una misura distinta, non il tasso medio.',
   },
 };
 
@@ -58,7 +67,7 @@ function escapeHtml(value) {
 
 const cKeywords = new Set('auto break case char const continue default do double else enum extern float for goto if inline int long register restrict return short signed sizeof static struct switch typedef union unsigned void volatile while _Bool _Complex _Imaginary'.split(' '));
 const cTypes = new Set('HANDLE DWORD BOOL LPVOID ULONGLONG CRITICAL_SECTION Veicolo TipoVeicolo Parcheggio ConfigFlusso pthread_t pthread_mutex_t sem_t time_t FILE NULL'.split(' '));
-const cCalls = new Set('CreateSemaphoreA CreateThread WaitForSingleObject ReleaseSemaphore EnterCriticalSection LeaveCriticalSection InitializeCriticalSection DeleteCriticalSection CloseHandle pthread_create pthread_join pthread_mutex_lock pthread_mutex_unlock pthread_mutex_init pthread_mutex_destroy sem_open sem_close sem_unlink sem_wait sem_post clock_gettime nanosleep printf fprintf perror malloc free time difftime GetTickCount64 Sleep'.split(' '));
+const cCalls = new Set('CreateSemaphoreA CreateThread WaitForSingleObject ReleaseSemaphore EnterCriticalSection LeaveCriticalSection InitializeCriticalSection DeleteCriticalSection CloseHandle pthread_create pthread_join pthread_mutex_lock pthread_mutex_unlock pthread_mutex_init pthread_mutex_destroy sem_open sem_close sem_unlink sem_wait sem_post clock_gettime nanosleep printf fprintf perror malloc free time difftime GetTickCount64 GetTickCount GetLastError Sleep'.split(' '));
 
 function highlightCLine(line) {
   let html = '';
@@ -667,7 +676,7 @@ const learningJourney = [
   { path: '/', label: 'Panoramica', nextPath: '/sistema/', nextLabel: 'Il modello', title: 'Inizia dal modello del sistema.', description: 'Segui le otto tappe: dal parcheggio e dai thread fino alla verifica e alle conseguenze civiche delle regole.', action: 'Vai al modello' },
   { path: '/sistema/', label: 'Il modello', nextPath: '/race-condition/', nextLabel: 'Race condition', title: 'Scopri cosa può andare storto senza protezioni.', description: 'Osserva come due ingressi possono leggere lo stesso stato e ammettere più auto del consentito.', action: 'Vai a Race condition' },
   { path: '/race-condition/', label: 'Race condition', nextPath: '/sincronizzazione/', nextLabel: 'Sincronizzazione', title: 'Metti il lavoro in sicurezza.', description: 'Passa dal problema alle tecniche che coordinano i thread: semafori e mutex.', action: 'Vai a Sincronizzazione' },
-  { path: '/sincronizzazione/', label: 'Sincronizzazione', nextPath: '/codice/', nextLabel: 'Codice C', title: 'Ritrova le primitive nel codice.', description: 'Confronta le versioni Win32 e pthread e leggi le istruzioni che proteggono lo stato condiviso.', action: 'Apri il Codice C' },
+  { path: '/sincronizzazione/', label: 'Sincronizzazione', nextPath: '/codice/', nextLabel: 'Codice C', title: 'Ritrova le primitive nel codice.', description: 'Confronta le versioni Win32, VS Express 2012 e pthread; leggi le istruzioni che proteggono lo stato condiviso.', action: 'Apri il Codice C' },
   { path: '/codice/', label: 'Codice C', nextPath: '/simulatore/', nextLabel: 'Simulatore', title: 'Osserva la concorrenza in movimento.', description: 'Avvia i due flussi, modifica i parametri e segui attese, stalli e permessi restituiti.', action: 'Apri il simulatore' },
   { path: '/simulatore/', label: 'Simulatore', nextPath: '/verifica/', nextLabel: 'Verifica', title: 'Controlla gli invarianti, non solo il risultato.', description: 'Verifica capienza, pulizia dei thread e restituzione dei permessi anche sotto stress.', action: 'Vai alla verifica' },
   { path: '/verifica/', label: 'Verifica', nextPath: '/educazione-civica/', nextLabel: 'Educazione civica', title: 'Una regola corretta è anche equa?', description: 'Concludi il percorso discutendo accesso alle risorse, giustizia sociale ed etica dell’intelligenza artificiale.', action: 'Vai a Educazione civica' },

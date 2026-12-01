@@ -4,7 +4,8 @@
 - [x] Spiegare in modo discorsivo e completo thread, risorse condivise, race condition, sezione critica, semafori contatori, mutex, deadlock, fairness, prestazioni e invarianti, con diagrammi e immagini pertinenti; distinguere attesa media, occupazione media nel tempo e picco.
 
 ## Codice C leggibile e interattivo
-- [x] Mostrare il codice C effettivo in schede separate per Win32 e pthread, con numeri di riga, evidenziazione sintassi, indentazione corretta, pulsante copia e spiegazioni dei blocchi.
+- [x] Mostrare il codice C effettivo in schede separate per Win32, Win32 compatibile con Visual Studio Express 2012 e pthread, mantenendo le due versioni esistenti; fornire numeri di riga, evidenziazione sintassi, indentazione corretta, pulsante copia e download del sorgente.
+- [x] Aggiungere una variante Win32 autonoma per VS Express 2012 in C ANSI C89, lasciando intatti i sorgenti Win32 e Linux/POSIX già presenti; indicare compilazione e impostazione dei precompiled headers.
 - [x] Commentare ed esemplificare le primitive più complesse: `CreateSemaphore`, `WaitForSingleObject`, `EnterCriticalSection`, `CreateThread`, `ReleaseSemaphore`, `difftime` e calcolo del tasso di occupazione.
 
 ## Simulatore nel sito
@@ -49,5 +50,13 @@
 
 ## Archivio Prompt AI
 - [x] Aggiungere una pagina “Prompt AI” raggiungibile dai menu principale e mobile, distinta dalle otto tappe del percorso didattico.
-- [x] Riportare per primi i dodici prompt elencati dall’utente, nello stesso ordine e senza correggere refusi o rimuovere ripetizioni; seguire i prompt disponibili di questa conversazione in ordine cronologico, includendo anche la richiesta di creare la pagina Prompt AI e il successivo messaggio che chiede di archiviarlo.
+- [x] Riportare per primi i dodici prompt elencati dall’utente, nello stesso ordine e senza correggere refusi o rimuovere ripetizioni; seguire i prompt disponibili di questa conversazione in ordine cronologico e aggiungere anche i nuovi prompt man mano che arrivano (archivio aggiornato fino al n. 31).
 - [x] Mantenere la CTA “Vai alla simulazione” e aggiornare routing, manifest delle pagine e documentazione dei criteri del progetto.
+
+## Allineamento del modello alla simulazione
+- [x] Nella pagina “Il sistema”, mostrare le stesse cinque categorie e capienze della simulazione: 32 standard, 3 VIP, 5 accessibili, 5 rosa e 5 elettriche; aggiornare righe, barre e somma a 50.
+- [x] Chiarire che il modello browser a cinque categorie estende il sorgente C e aggiungere in ordine cronologico i prompt di allineamento, ricontrollo e GitHub, preservandone il testo; contatore e numerazione aggiornati a 30.
+
+## Revisione complessiva e repository GitHub
+- [x] Ricontrollare le pagine, le route e la coerenza dei contenuti; aggiornare il test T03 alle cinque categorie browser mantenendo il riepilogo delle prove POSIX C riferito alle sue tre categorie.
+- [ ] Collegare il progetto completo al GitHub dell’utente tramite il flusso di conferma WebDev; mantenere il repository privato e non pubblicare il sito web senza una scelta esplicita di hosting/visibilità.
